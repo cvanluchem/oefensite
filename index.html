@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Oefensite ICT</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="top"><div class="brand">
+ <a class="logo" href="#start" aria-label="Naar de startpagina"><img src="img/sjsp-logo-wit.png" alt="Logo SJSP"></a>
+ <div class="school"><span>Secundair onderwijs</span><b>Sint-Jozef Sint-Pieter</b><span>Blankenberge</span></div>
+ <div class="sitename">Oefensite</div>
+</div></header>
+<div class="crumbnav"><nav class="crumbs" id="crumbs" aria-label="Kruimelpad"></nav></div>
+<main id="app"></main>
+<footer>Secundair onderwijs <b>Sint-Jozef Sint-Pieter</b> Blankenberge · Cursussen: C. Van Luchem · Je voortgang wordt alleen op dit toestel bewaard.</footer>
+
+<script>
+/* ===== INSTELLINGEN =====
+   downloads: false = voorbeeldversie (knop toont een melding), true = echte site op GitHub Pages */
+window.OEFENSITE = {
+  downloads: true,
+  vakken: [
+    { id: "ICT",  name: "ICT" },
+    { id: "ORAD", name: "ORAD", sub: "Organisatie en logistiek" }
+  ]
+};
+window.COURSES = [];
+</script>
+<!-- Eén bestand per cursus. Nieuwe cursus? Kopieer een bestand in de map courses en voeg hier een regel toe. -->
+<script src="courses/pages.js"></script>
+<script src="courses/keynote.js"></script>
+<script src="courses/numbers.js"></script>
+<script src="courses/python.js"></script>
+<script src="courses/word.js"></script>
+<script src="courses/excel.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
