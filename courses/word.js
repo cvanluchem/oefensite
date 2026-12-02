@@ -43,14 +43,14 @@ ${IMG("lettertype-lijst.png", "De lijst met lettertypes, opengeklapt", "small")}
 <h3>Tekengrootte instellen</h3>
 <p>De grootte van tekst wordt uitgedrukt in <b>punten (pt)</b>. Hoe hoger het getal, hoe groter de tekst. Kies een grootte met het pijltje naar beneden of typ zelf een getal in. Grote tekst gebruik je voor titels, kleinere tekst voor de gewone tekst.</p>
 <h3>Tekengrootte vergroten en verkleinen</h3>
-<p>Met deze twee knoppen maak je de geselecteerde tekst bij elke klik een stap groter of kleiner. Handig als je snel iets wil laten opvallen, zonder zelf een grootte te kiezen.</p>
+<p>Met deze twee knoppen maak je de geselecteerde tekst bij elke klik een stap groter of kleiner. Handig als je snel iets wil laten opvallen, zonder zelf een grootte te kiezen. Een stap groter kan ook met <kbd>⌘</kbd> + <kbd>Shift</kbd> + <kbd>&gt;</kbd>.</p>
 <h3>Hoofdletters wijzigen (Aa)</h3>
 ${IMG("hoofdletters-wijzigen.png", "Menu Hoofdletters wijzigen met Zoals in een zin, kleine letters, HOOFDLETTERS, Alles Met Beginhoofdletter en oMKERING lETTERS", "small")}
 <p>Met deze knop verander je de schrijfwijze van geselecteerde tekst: alles in <b>HOOFDLETTERS</b>, alles in <b>kleine letters</b>, <b>Alles Met Beginhoofdletter</b>, <b>Zoals in een zin.</b> (alleen de eerste letter van de zin) of <b>oMKERING lETTERS</b>. Zo hoef je tekst niet opnieuw te typen.</p>
 
 <h2>3. Opmaak wissen</h2>
 <p>De knop <b>A met een gom</b> verwijdert alle opmaak van de geselecteerde tekst. De tekst krijgt dan opnieuw de standaardopmaak van het document. Handig als je tekst van een andere bron kopieert en de opmaak niet past.</p>
-<div class="tip"><b>Ter info:</b> tekst kopiëren van een site of uit een ander document? Gebruik <kbd>⌘</kbd> + <kbd>C</kbd> om te kopiëren en <kbd>⌘</kbd> + <kbd>V</kbd> om te plakken in je bestand.</div>
+<div class="tip"><b>Herhaling:</b> hoe je tekst kopieert en plakt (<kbd>⌘</kbd> + <kbd>C</kbd>, <kbd>⌘</kbd> + <kbd>V</kbd>), zag je in hoofdstuk 1, bij Werken met tekst.</div>
 
 <h2>4. Vet, cursief, onderstrepen en doorhalen</h2>
 <table class="info"><tr><th>Knop</th><th>Sneltoets</th><th>Wanneer gebruik je het?</th></tr>
@@ -129,10 +129,12 @@ window.COURSES.push(
       "Ik kan Word openen op drie manieren: via de Finder, het Dock en Spotlight.",
       "Ik kan een nieuw bestand opslaan met een eigen naam op een gekozen plaats.",
       "Ik kan een bestand tussendoor opnieuw opslaan.",
+      "Ik kan tekst selecteren, kopiëren, knippen en plakken.",
+      "Ik kan een stap ongedaan maken en een woord zoeken in mijn document.",
       "Ik kan de onderdelen van het Word-venster benoemen.",
       "Ik kan uitleggen hoe het lint werkt: tabblad, groep en knop.",
       "Ik weet welk tabblad ik nodig heb voor welke taak."],
-     keys:[["⌘ + spatie","Spotlight openen (om Word te zoeken)"],["⌘ + S","Opslaan"],["⌘ + Shift + S","Opslaan als: zelf de naam en de locatie kiezen"],["⌘ + A","Alles selecteren"],["⌘ + C","Kopiëren"],["⌘ + V","Plakken"],["⌘ + Z","Ongedaan maken"]],
+     keys:[["⌘ + spatie","Spotlight openen (om Word te zoeken)"],["⌘ + S","Opslaan"],["⌘ + Shift + S","Opslaan als: zelf de naam en de locatie kiezen"],["⌘ + A","Alles selecteren"],["⌘ + C","Kopiëren"],["⌘ + X","Knippen"],["⌘ + V","Plakken"],["⌘ + Z","Ongedaan maken"],["⌘ + F","Zoeken"]],
      theory:`
 <p>In dit hoofdstuk leer je de belangrijkste onderdelen van het Word-venster op de Mac kennen. Je leert hoe je documenten opent en opslaat en hoe het lint werkt.</p>
 <div class="tip"><b>Let op op de Mac:</b> je gebruikt de toets <kbd>⌘</kbd> (Cmd) waar je op Windows <kbd>Ctrl</kbd> gebruikt.</div>
@@ -150,7 +152,30 @@ window.COURSES.push(
 <p>Om een bestand op te slaan en zelf de <span class="hl">naam en de locatie</span> te kiezen, gebruik je de sneltoets <kbd>⌘</kbd> + <kbd>Shift</kbd> + <kbd>S</kbd>. Heb je de naam en de locatie ingesteld? Dan kan je de volgende keer opslaan met <kbd>⌘</kbd> + <kbd>S</kbd> of met het opslaan-symbool.</p>
 <div class="tip"><b>Belangrijk:</b> zet altijd je eigen naam in de bestandsnaam. Heet de oefening <i>1_Europa</i>, dan sla je het bestand op als <b>1_Europa_Lies_Janssens</b>. Sla je bestand op het <b>bureaublad</b> op, tenzij de oefening iets anders vraagt.</div>
 
-<h2>3. Het Word-venster</h2>
+<h2>3. Werken met tekst</h2>
+<p>Bijna alles wat je in Word doet, begint met <span class="hl">tekst selecteren</span>. Pas daarna kies je wat er met die tekst moet gebeuren.</p>
+<h3>Selecteren</h3>
+<table class="info"><tr><th>Wat wil je selecteren?</th><th>Hoe?</th></tr>
+<tr><td>Een stuk tekst</td><td>Klik voor het eerste woord, houd de muisknop ingedrukt en sleep tot het einde.</td></tr>
+<tr><td>Eén woord</td><td>Dubbelklik op het woord.</td></tr>
+<tr><td>Een volledige alinea</td><td>Klik drie keer snel na elkaar in de alinea.</td></tr>
+<tr><td>Letter per letter</td><td>Houd <kbd>Shift</kbd> ingedrukt en gebruik de pijltjestoetsen.</td></tr>
+<tr><td>Alle tekst</td><td><kbd>⌘</kbd> + <kbd>A</kbd></td></tr></table>
+<h3>Kopiëren, knippen en plakken</h3>
+<ul>
+<li><b>Kopiëren</b> (<kbd>⌘</kbd> + <kbd>C</kbd>): de tekst blijft staan, en een kopie gaat naar het klembord.</li>
+<li><b>Knippen</b> (<kbd>⌘</kbd> + <kbd>X</kbd>): de tekst verdwijnt en gaat naar het klembord. Zo verplaats je tekst.</li>
+<li><b>Plakken</b> (<kbd>⌘</kbd> + <kbd>V</kbd>): de tekst van het klembord komt op de plek van je cursor.</li>
+</ul>
+<p>Kopieer je tekst van een website, dan neemt Word de opmaak van die website mee. Na het plakken verschijnt een klein <b>plakoptie-icoontje</b> naast de tekst. Kies daar <b>Alleen tekst behouden</b>, dan krijgt de tekst de opmaak van jouw document.</p>
+<h3>Ongedaan maken en zoeken</h3>
+<ul>
+<li><b>Ongedaan maken</b> (<kbd>⌘</kbd> + <kbd>Z</kbd>): je laatste stap wordt teruggedraaid. Druk meerdere keren om verder terug te gaan.</li>
+<li><b>Zoeken</b> (<kbd>⌘</kbd> + <kbd>F</kbd>): typ een woord en Word toont waar het in je document staat.</li>
+</ul>
+<div class="tip"><b>Rechtermuisklik op de Mac:</b> klik met twee vingers op het trackpad, of houd <kbd>Ctrl</kbd> ingedrukt en klik. Zo open je een menu met extra keuzes, bijvoorbeeld bij een spelfout.</div>
+
+<h2>4. Het Word-venster</h2>
 <p>Bekijk goed de onderdelen van het Word-venster. De nummers in het schema horen bij de lijst eronder.</p>
 ${IMG("word-venster.png", "De onderdelen van het Word-venster, genummerd van 1 tot 11", "wide")}
 <ol class="legend">
@@ -167,7 +192,7 @@ ${IMG("word-venster.png", "De onderdelen van het Word-venster, genummerd van 1 t
 <li><b>Zoomregelaar:</b> rechts onderaan, om in en uit te zoomen.</li>
 </ol>
 
-<h2>4. Het lint</h2>
+<h2>5. Het lint</h2>
 <p>Het lint is opgedeeld in <b>tabbladen</b>. Elk tabblad bestaat uit <b>groepen</b>, en elke groep bevat <b>knoppen</b>. Zoek je een knop? Denk dan eerst na bij welk tabblad en bij welke groep ze past.</p>
 ${IMG("lint.png", "Het lint: van tabblad naar groep naar knop. Voorbeeld: Start, Lettertype, Vet", "wide")}
 <table class="info"><tr><th>Tabblad</th><th>Waarvoor gebruik je het?</th></tr>
@@ -197,6 +222,14 @@ ${IMG("lint.png", "Het lint: van tabblad naar groep naar knop. Voorbeeld: Start,
        e:"Bekijk de tabel bij Het lint."},
       {t:"mc", q:"Waar staat de menubalk met Archief, Bewerken en Beeld?", o:["Helemaal bovenaan het scherm","Onderaan in de statusbalk","Op het tabblad Start","Links in het navigatiepaneel"], a:0,
        e:"De menubalk staat op de Mac helemaal bovenaan het scherm (nummer 1 in het schema)."},
+      {t:"mc", q:"Hoe selecteer je snel één woord?", o:["Dubbelklik op het woord","Klik één keer op het woord","Klik drie keer op het woord","Druk op ⌘ + A"], a:0,
+       e:"Dubbelklik selecteert één woord. Drie keer klikken selecteert de hele alinea, ⌘ + A alle tekst."},
+      {t:"mc", q:"Je wil een zin verplaatsen naar een andere plek. Wat doe je?", o:["Knippen (⌘ + X) en plakken (⌘ + V)","Kopiëren (⌘ + C) en plakken (⌘ + V)","Ongedaan maken (⌘ + Z)","Alles selecteren (⌘ + A)"], a:0,
+       e:"Bij knippen verdwijnt de zin op de oude plek. Bij kopiëren blijft hij staan en heb je hem twee keer."},
+      {t:"mc", q:"Je plakt tekst van een website en ze ziet er helemaal anders uit dan je document. Wat kies je bij het plakoptie-icoontje?", o:["Alleen tekst behouden","Opmaak van bron behouden","Afbeelding","Niets, dat kan je niet aanpassen"], a:0,
+       e:"Met Alleen tekst behouden krijgt de geplakte tekst de opmaak van jouw document."},
+      {t:"tf", q:"Met ⌘ + Z maak je je laatste stap ongedaan.", a:true,
+       e:"Juist. Druk meerdere keren om nog verder terug te gaan."},
       {t:"tf", q:"Klik je op een afbeelding, dan kunnen er extra tabbladen in het lint verschijnen.", a:true,
        e:"Juist: het lint past zich aan, bv. met het tabblad Afbeeldingsindeling."},
       {t:"mc", q:"Welke toets gebruik je op de Mac waar je op Windows Ctrl gebruikt?", o:["⌘ (Cmd)","Option","Shift","Fn"], a:0,

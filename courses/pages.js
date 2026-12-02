@@ -137,7 +137,7 @@ ${I("tekenstijl-knoppen", "Knoppen vet, cursief, onderstreept en tekstkleur")}
    "Ik kan tekst in kolommen zetten."],
   theory: `
 <h2>1. Alinea-opmaak of tekenopmaak?</h2>
-<p>Alinea-opmaak geldt <span class="hl">altijd voor de hele alinea</span>. Je hoeft de tekst dus niet te selecteren: zet je cursor ergens in de alinea en pas de opmaak aan.</p>
+<p>Alinea-opmaak geldt <span class="hl">altijd voor de hele alinea</span>. Je hoeft de tekst dus niet te selecteren: zet je cursor ergens in de alinea en pas de opmaak aan. Wil je meerdere alinea's tegelijk aanpassen? Selecteer ze dan, of selecteer alles met <kbd>⌘</kbd> + <kbd>A</kbd>.</p>
 <p>Je vindt alle opties in het <b>Opmaak-zijpaneel</b> rechts, tabblad <b>Tekst</b>, onder de lettertype-instellingen. Sommige opties staan onder de subtab <b>Lay-out</b>.</p>
 ${I("tab-lay-out", "Subtabs Stijl, Lay-out en Meer", "small")}
 
@@ -463,7 +463,7 @@ ${I("exporteer", "Knop Exporteer en verstuur", "small")}`,
   ],
   exercises: [
    { title: "Oefening Auto",
-     task: ["Download het startbestand <b>auto</b>.", "Gebruik het Opmaak-zijpaneel → tabblad Tekst → alineastijlen.", "Stap 1: geef “LEGENDES VAN DE WEG” de stijl <b>Titel</b> en de zin eronder de stijl <b>Ondertitel</b>.", "Stap 2: geef de 5 hoofdstukken de stijl <b>Koptekst 1</b>: Inleiding, Italiaanse Volbloeden, Duitse Precisie, Britse Elegantie en Conclusie.", "Stap 3: geef de deelonderwerpen en automodellen (1.1, 1.2, 2.1, 2.2, 3.1, 3.2, 4.1) de stijl <b>Koptekst 2</b>.", "Stap 4: geef alle technische specificaties (2.1.1, 2.1.2, 2.2.1, 2.2.2, 3.1.1, 3.1.2, 3.2.1, 4.1.1) de stijl <b>Koptekst 3</b>.", "Stap 5: zorg dat alle gewone alinea's de stijl <b>Hoofdtekst</b> hebben.", "Sla dit bestand op als <b>auto_voornaam_naam</b>."],
+     task: ["Download het startbestand <b>auto</b>.", "Gebruik het Opmaak-zijpaneel → tabblad Tekst → alineastijlen.", "Stap 1: geef “LEGENDES VAN DE WEG” de stijl <b>Titel</b> en de zin eronder de stijl <b>Ondertitel</b>.", "Stap 2: geef de 5 hoofdstukken de stijl <b>Koptekst 1</b>: Inleiding, Italiaanse Volbloeden, Duitse Precisie, Britse Elegantie en Conclusie.", "Stap 3: geef de deelonderwerpen en automodellen (1.1, 1.2, 2.1, 2.2, 3.1, 3.2, 4.1) de stijl <b>Koptekst 2</b>.", "Stap 4: geef alle technische specificaties (2.1.1, 2.1.2, 2.2.1, 2.2.2, 3.1.1, 3.1.2, 3.2.1, 4.1.1) de stijl <b>Koptekst 3</b>.", "Sla dit bestand op als <b>auto_voornaam_naam</b>."],
      start: S("auto"), example: V("auto", 3) },
    { title: "Oefening GTA",
      task: ["Download het startbestand <b>GTA</b>.", "Verander de stijl <b>Titel</b> naar 24 pt.", "Verander de stijl <b>Ondertitel</b> naar 18 pt.", "Verander de stijl <b>Koptekst 1</b> naar 16 pt, alinea-afstand na 12 pt en voor 6 pt.", "Verander de stijl <b>Koptekst 2</b> naar 14 pt, alinea-afstand na 12 pt en voor 6 pt.", "Verander de stijl <b>Koptekst 3</b> naar 12 pt, alinea-afstand na 6 pt en voor 2 pt. Verwijder de rand onder deze stijl.", "Verander de stijl <b>Hoofdtekst</b> naar regelafstand 1,2 en uitvullen.", "Controleer of de opmaak overal in je document is aangepast. Zo ja, dan heb je de stijlen goed gebruikt!", "Sla dit bestand op als <b>GTA_voornaam_naam</b>."],
