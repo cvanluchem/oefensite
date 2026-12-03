@@ -33,12 +33,17 @@ function keyQuestions(keys, pool, skip = new Set()) {
   });
 }
 function quizOf(c, ch) {
+  if (ch.review) {
+    const prev = []; for (const o of chapters(c)) { if (o === ch) break; if (o.id && o.quiz) prev.push(...quizOf(c, o)); }
+    return [...ch.quiz, ...shuffle(prev).slice(0, ch.review)];
+  }
   if (!ch.keys || !ch.keys.length) return ch.quiz;
   const asked = new Set();
   ch.quiz.forEach(q => { if ((q.t === "mc" || q.t === "out") && q.o) asked.add(q.o[q.a]); if (q.t === "match") q.p.forEach(p => asked.add(p[0])); });
   return [...ch.quiz, ...keyQuestions(ch.keys, allKeys(c), asked)];
 }
-const exDone = (s, ch) => ch.exercises.length > 0 && ch.exercises.every((x, i) => x.bonus || s.ex[i]);
+const hasEx = ch => !!(ch.exercises && ch.exercises.length);
+const exDone = (s, ch) => { const all = ch.exercises.every(x => x.bonus); return ch.exercises.length > 0 && ch.exercises.every((x, i) => (x.bonus && !all) || s.ex[i]); };
 
 /* ---------- startpagina ---------- */
 function home() {
@@ -63,8 +68,11 @@ function course(c) {
     if (!ch.id) return `<div class="card off chap"><b>${ch.title}</b><span class="tag">binnenkort</span></div>`;
     const s = st(c.id + "/" + ch.id);
     return `<a class="card chap" href="#${c.id}-${ch.id}"><b>${ch.title}</b><span class="dots" aria-label="voortgang">
-      <i class="dot ${s.theory ? "done" : ""}" title="Theorie"></i><i class="dot ${s.quiz ? "done" : ""}" title="Quiz"></i><i class="dot ${exDone(s, ch) ? "done" : ""}" title="Oefeningen"></i></span></a>`;
+      ${ch.theory ? `<i class="dot ${s.theory ? "done" : ""}" title="Theorie"></i>` : ""}<i class="dot ${s.quiz ? "done" : ""}" title="Quiz"></i>${hasEx(ch) ? `<i class="dot ${exDone(s, ch) ? "done" : ""}" title="Oefeningen"></i>` : ""}</span></a>`;
   }).join("")}</div></div>`).join("")}
+  ${c.hulp ? `<section class="hulp"><h2>Hulpmiddelen</h2>${c.hulp.map(h => `<div class="hulpitem">
+   <div class="hulpimgs">${(h.imgs || []).map((im, i) => `<a href="${h.pdf}" target="_blank" rel="noopener"><img src="${im}" alt="${esc(h.title)}, ${i ? "achterkant" : "voorkant"}" loading="lazy"></a>`).join("")}</div>
+   <div><h3>${h.title}</h3><p>${h.text}</p><a class="btn" href="${h.pdf}" target="_blank" rel="noopener">Open de hulpkaart (pdf)</a></div></div>`).join("")}</section>` : ""}
   ${allKeys(c).length ? `<section class="keysall"><h2>Alle sneltoetsen van ${c.title}</h2>
    <p>Hoe meer je ze gebruikt, hoe sneller je werkt. Oefen ze tot je ze kent zonder na te denken.</p>
    <button class="btn" id="drill">Oefen alle sneltoetsen</button>
@@ -83,13 +91,14 @@ let step = 0;
 function chapter(c, ch) {
   const s = st(c.id + "/" + ch.id);
   crumbs.innerHTML = `<a href="#start">Alle cursussen</a><span>›</span><a href="#${c.id}">${c.title}</a><span>›</span><span style="opacity:1">${ch.title}</span>`;
-  const done = [s.theory, !!s.quiz, exDone(s, ch)];
+  const noEx = !hasEx(ch), noTh = !ch.theory; if (noEx && step === 2) step = 0; if (noTh && step === 0) step = noEx ? 1 : 2;
+  const done = [!noTh && s.theory, !!s.quiz, !noEx && exDone(s, ch)];
   app.innerHTML = `<h1>${ch.title}</h1>${ch.intro ? `<p class="intro-ch">${ch.intro}</p>` : ""}
   <section class="goals"><h2>Dit kan ik na dit hoofdstuk</h2><p>Vink aan wat je al kan. Twijfel je? Lees de theorie opnieuw of maak de quiz nog eens.</p>
    ${goalsOf(ch).map((g, i) => `<label class="goal"><input type="checkbox" data-goal="${i}" ${s.goals[i] ? "checked" : ""}><span>${g}</span></label>`).join("")}
    <div class="meter"><i id="gm"></i></div></section>
   <div class="steps" role="tablist">
-   ${["Theorie", "Quiz", "Oefeningen"].map((n, i) => `<button class="step ${done[i] ? "done" : ""}" role="tab" data-step="${i}" aria-selected="${i === step}"><span class="n">${done[i] ? "✓" : i + 1}</span>${n}</button>`).join("")}
+   ${["Theorie", "Quiz", "Oefeningen"].map((n, i) => (i === 2 && noEx) || (i === 0 && noTh) ? `<button class="step off" role="tab" disabled aria-disabled="true" title="Dit hoofdstuk heeft geen ${n.toLowerCase()}"><span class="n">–</span>${n}<small>geen in dit hoofdstuk</small></button>` : `<button class="step ${done[i] ? "done" : ""}" role="tab" data-step="${i}" aria-selected="${i === step}"><span class="n">${done[i] ? "✓" : i + 1}</span>${n}</button>`).join("")}
   </div>
   <section class="panel" id="panel"></section>`;
   const meter = () => { document.getElementById("gm").style.width = (s.goals.filter(Boolean).length / goalsOf(ch).length * 100) + "%"; };
@@ -99,17 +108,29 @@ function chapter(c, ch) {
   const panel = document.getElementById("panel");
   if (step === 0) {
     panel.innerHTML = ch.theory + (ch.keys && ch.keys.length ? `<section class="keys"><h2>Sneltoetsen van dit hoofdstuk</h2><p>Leer ze uit het hoofd en gebruik ze bij elke oefening. Zo werk je veel sneller!</p>${keyTable(ch.keys)}</section>` : "") + `<div class="next"><button class="btn" id="read">Ik heb de theorie gelezen → naar de quiz</button></div>`;
+    bindCode(panel);
     document.getElementById("read").onclick = () => { s.theory = true; save(); step = 1; chapter(c, ch); scrollTo(0, 0); };
-  } else if (step === 1) quiz(panel, { title: ch.title, quiz: quizOf(c, ch) }, s, () => chapter(c, ch));
+  } else if (step === 1) quiz(panel, { title: ch.title, quiz: quizOf(c, ch), noEx, review: ch.review }, s, () => chapter(c, ch));
   else exercises(panel, c, ch, s, () => chapter(c, ch));
+}
+
+/* ---------- codeblokken: knop "Kopieer de code" ---------- */
+function bindCode(root) {
+  root.querySelectorAll(".codeblock .copycode").forEach(b => b.onclick = async () => {
+    const code = b.parentElement.querySelector("code").innerText;
+    try { await navigator.clipboard.writeText(code); b.textContent = "Gekopieerd!"; }
+    catch (e) { const r = document.createRange(); r.selectNodeContents(b.parentElement.querySelector("code")); const sel = getSelection(); sel.removeAllRanges(); sel.addRange(r); b.textContent = "Geselecteerd: druk op ⌘ + C"; }
+    setTimeout(() => { b.textContent = "Kopieer de code"; }, 2500);
+  });
 }
 
 /* ---------- quiz ---------- */
 function quiz(panel, ch, s, refresh) {
   let list = [], i = 0, good = 0, wrongs = [];
-  const typeName = { mc: "Meerkeuze", tf: "Juist of fout", match: "Koppelen", out: "Wat is de uitvoer?" };
+  const typeName = { mc: "Meerkeuze", tf: "Juist of fout", match: "Koppelen", out: "Wat is de uitvoer?", vul: "Vul aan", uitleg: "Leg uit in je eigen woorden", volgorde: "Zet in de juiste volgorde" };
+  const norm = t => String(t).toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/[\s.,;:!?"'“”‘’]/g, "");
   const start = l => { list = shuffle(l); i = 0; good = 0; wrongs = []; show(); };
-  panel.innerHTML = `<h2>Quiz: ${ch.title}</h2><p>${ch.quiz.length} vragen. Bij een fout antwoord krijg je meteen uitleg. Je kan de quiz zo vaak maken als je wil.</p>
+  panel.innerHTML = `<h2>Quiz: ${ch.title}</h2><p>${ch.quiz.length} vragen. Bij een fout antwoord krijg je meteen uitleg. Je kan de quiz zo vaak maken als je wil.${ch.review ? ` <b>${ch.review} vragen komen uit de vorige hoofdstukken</b>: die zijn elke keer anders.` : ""}</p>
    ${s.quiz ? `<p class="tip">Je beste score tot nu toe: <b>${s.quiz.best} / ${s.quiz.of}</b></p>` : ""}
    <button class="btn" id="go">Start de quiz</button>`;
   document.getElementById("go").onclick = () => start(ch.quiz.map((q, k) => k));
@@ -117,9 +138,53 @@ function quiz(panel, ch, s, refresh) {
   function show() {
     const q = ch.quiz[list[i]];
     panel.innerHTML = `<div class="qhead"><span class="qtype">${typeName[q.t]} · vraag ${i + 1} van ${list.length}</span><span class="bar"><i style="width:${i / list.length * 100}%"></i></span></div>
-     <p class="qtext">${esc(q.q)}</p>${q.code ? `<pre><code>${esc(q.code)}</code></pre>` : ""}<div id="ans"></div><div id="fb"></div><div class="next" id="nx"></div>`;
+     <p class="qtext">${esc(q.q)}</p>${q.code ? `<pre class="qcode"><code>${esc(q.code)}</code></pre>` : ""}<div id="ans"></div><div id="fb"></div><div class="next" id="nx"></div>`;
     const ans = document.getElementById("ans");
-    if (q.t === "match") {
+    if (q.t === "vul") {
+      ans.innerHTML = `<form class="vul" id="vf"><input id="vi" type="text" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="Jouw antwoord" placeholder="Typ je antwoord"><button class="btn" type="submit">Controleer</button></form>`;
+      const inp = document.getElementById("vi"); inp.focus();
+      document.getElementById("vf").onsubmit = e => {
+        e.preventDefault(); if (!inp.value.trim()) return;
+        const ok = q.a.some(x => norm(x) === norm(inp.value));
+        inp.disabled = true; inp.classList.add(ok ? "good" : "wrong"); e.target.querySelector("button").remove();
+        if (!ok) inp.insertAdjacentHTML("afterend", `<div class="note">Juist antwoord: <b>${esc(q.a[0])}</b></div>`);
+        done(ok, q);
+      };
+    } else if (q.t === "uitleg") {
+      ans.innerHTML = `<textarea id="ut" class="uitleg-in" rows="5" aria-label="Jouw uitleg" placeholder="Typ hier je uitleg in je eigen woorden …"></textarea>
+        <div class="next"><button class="btn" id="uc">Controleer mijn uitleg</button></div>`;
+      const ta = document.getElementById("ut"); ta.focus();
+      document.getElementById("uc").onclick = () => {
+        const txt = ta.value.trim();
+        if (txt.length < 15) { document.getElementById("fb").innerHTML = `<div class="fb wrong"><strong>Schrijf eerst je uitleg.</strong>Minstens één volledige zin.</div>`; return; }
+        ta.disabled = true; document.getElementById("uc").remove();
+        const hits = q.kern.map(k => k.w.some(w => norm(txt).includes(norm(w))));
+        const n = hits.filter(Boolean).length;
+        document.getElementById("fb").innerHTML = `<div class="fb uitleg"><strong>Vergelijk je uitleg met deze kernpunten</strong>
+          <ul class="kern">${q.kern.map((k, j) => `<li class="${hits[j] ? "hit" : ""}"><span aria-hidden="true">${hits[j] ? "✓" : "○"}</span> ${esc(k.t)}</li>`).join("")}</ul>
+          <p class="note">✓ = de site vond woorden die bij dit kernpunt horen in jouw uitleg (${n} van de ${q.kern.length}). Lees zelf na of je het echt goed uitlegt.</p>
+          <p><b>Een goed antwoord:</b> ${esc(q.model)}</p>
+          <p><b>Was jouw uitleg goed?</b></p><div class="row left"><button class="btn" data-self="1">Ja, ik heb het goed uitgelegd</button><button class="btn ghost" data-self="0">Nee, ik oefen het nog eens</button></div></div>`;
+        document.querySelectorAll("[data-self]").forEach(b => b.onclick = () => { document.querySelector(".fb.uitleg .row").remove(); done(b.dataset.self === "1", q, true); });
+      };
+    } else if (q.t === "volgorde") {
+      let order = q.items.map((t, k) => k);
+      while (order.every((v, k) => v === k)) order = shuffle(order);
+      const draw = () => {
+        ans.innerHTML = `<ol class="volg">${order.map((v, k) => `<li id="vo${k}"><span class="vt">${esc(q.items[v])}</span><span class="vb"><button class="mv" data-up="${k}" aria-label="Omhoog" ${k === 0 ? "disabled" : ""}>▲</button><button class="mv" data-down="${k}" aria-label="Omlaag" ${k === order.length - 1 ? "disabled" : ""}>▼</button></span></li>`).join("")}</ol>
+          <div class="next"><button class="btn" id="vc">Controleer</button></div>`;
+        ans.querySelectorAll("[data-up]").forEach(b => b.onclick = () => { const k = +b.dataset.up; [order[k - 1], order[k]] = [order[k], order[k - 1]]; draw(); });
+        ans.querySelectorAll("[data-down]").forEach(b => b.onclick = () => { const k = +b.dataset.down; [order[k + 1], order[k]] = [order[k], order[k + 1]]; draw(); });
+        document.getElementById("vc").onclick = () => {
+          let all = true;
+          order.forEach((v, k) => { const ok = v === k; all = all && ok; document.getElementById("vo" + k).classList.add(ok ? "good" : "wrong"); });
+          ans.querySelectorAll("button.mv").forEach(b => b.disabled = true); document.getElementById("vc").remove();
+          if (!all) ans.insertAdjacentHTML("beforeend", `<div class="note"><b>De juiste volgorde:</b><ol>${q.items.map(t => `<li>${esc(t)}</li>`).join("")}</ol></div>`);
+          done(all, q);
+        };
+      };
+      draw();
+    } else if (q.t === "match") {
       const rights = shuffle([...new Set(q.p.map(p => p[1]))]);
       ans.innerHTML = `<div class="match">${q.p.map((p, k) => `<div class="mrow" id="mr${k}"><b>${esc(p[0])}</b><select aria-label="${esc(p[0])}"><option value="">Kies …</option>${rights.map(r => `<option>${esc(r)}</option>`).join("")}</select></div>`).join("")}</div>
        <div class="next"><button class="btn" id="chk">Controleer</button></div>`;
@@ -145,9 +210,10 @@ function quiz(panel, ch, s, refresh) {
       });
     }
   }
-  function done(ok, q) {
+  function done(ok, q, keep) {
     if (ok) good++; else wrongs.push(list[i]);
-    document.getElementById("fb").innerHTML = ok ? `<div class="fb good"><strong>Juist!</strong></div>` : `<div class="fb wrong"><strong>Niet juist.</strong>${esc(q.e)}</div>`;
+    if (keep) document.getElementById("fb").insertAdjacentHTML("beforeend", ok ? `<div class="fb good"><strong>Goed zo!</strong></div>` : `<div class="fb wrong"><strong>Geen probleem.</strong>Deze vraag komt terug bij "Oefen je fouten opnieuw".</div>`);
+    else document.getElementById("fb").innerHTML = ok ? `<div class="fb good"><strong>Juist!</strong></div>` : `<div class="fb wrong"><strong>Niet juist.</strong>${esc(q.e)}</div>`;
     const nx = document.getElementById("nx");
     nx.innerHTML = `<button class="btn">${i + 1 < list.length ? "Volgende vraag →" : "Bekijk je score"}</button>`;
     nx.firstChild.onclick = () => { i++; i < list.length ? show() : end(); };
@@ -159,42 +225,53 @@ function quiz(panel, ch, s, refresh) {
     const w = wrongs.slice();
     panel.innerHTML = `<div class="score"><div class="big">${good} / ${list.length}</div><p>${msg}</p>
      <div class="row">${w.length ? `<button class="btn" id="rw">Oefen je ${w.length} fout${w.length > 1 ? "en" : ""} opnieuw</button>` : ""}
-     <button class="btn ghost" id="again">Hele quiz opnieuw</button><button class="btn ghost" id="toEx">Naar de oefeningen →</button></div></div>`;
+     <button class="btn ghost" id="again">Hele quiz opnieuw</button>${ch.noEx === false ? `<button class="btn ghost" id="toEx">Naar de oefeningen →</button>` : ""}</div></div>`;
     const rw = document.getElementById("rw"); if (rw) rw.onclick = () => start(w);
     document.getElementById("again").onclick = () => start(ch.quiz.map((q, k) => k));
-    document.getElementById("toEx").onclick = () => { step = 2; refresh(); scrollTo(0, 0); };
+    const tx = document.getElementById("toEx"); if (tx) tx.onclick = () => { step = 2; refresh(); scrollTo(0, 0); };
   }
 }
 
 /* ---------- oefeningen ---------- */
+const openEx = new Set();   // welke oefeningen openstaan (blijft zo bij het aanvinken)
 function exercises(panel, c, ch, s, refresh) {
   const prog = c.program || "het programma";
-  panel.innerHTML = `<h2>Oefeningen</h2><p>Maak de oefeningen in ${prog}. Elke oefening heeft dezelfde vier stappen. <b>Bonus</b>oefeningen zijn extra: doe ze als je klaar bent.</p>
+  const key = k => c.id + "/" + ch.id + "/" + k;
+  if (ch.exercises.length === 1) openEx.add(key(0));
+  const req = ch.exercises.map((x, k) => k).filter(k => !ch.exercises[k].bonus), nDone = req.filter(k => s.ex[k]).length;
+  panel.innerHTML = `<h2>Oefeningen</h2><p>Maak de oefeningen in ${prog}. Elke oefening heeft dezelfde vier stappen.${ch.exercises.some(x => x.bonus) ? " <b>Bonus</b>oefeningen zijn extra: doe ze als je klaar bent." : ""}</p>
+  ${c.taskLegend && ch.exercises.some(x => !x.klas) ? `<p class="taaklegend">${c.taskLegend}</p>` : ""}
+  ${c.hulp && ch.hulpNote ? `<div class="tip hulptip">${ch.hulpNote} <a href="${c.hulp[0].pdf}" target="_blank" rel="noopener">Open de hulpkaart</a></div>` : ""}
   ${ch.keys && ch.keys.length ? `<div class="keychips"><b>Gebruik je sneltoetsen:</b> ${ch.keys.map(([k, d]) => `<span class="chip">${kbd(k)} ${esc(d)}</span>`).join("")}</div>` : ""}
-  ${ch.exercises.map((x, k) => `<article class="ex"><h3>${x.title}${x.bonus ? `<span class="badge">Bonus</span>` : ""}</h3>
+  ${ch.exercises.length > 1 ? `<p class="exteller"><b>${nDone} van ${req.length}</b> oefeningen ${ch.exercises.every(x => x.klas) ? "gemaakt" : "ingediend"}. Klik op een oefening om ze te openen.</p>` : ""}
+  ${ch.exercises.map((x, k) => `<details class="ex" data-exk="${k}" ${openEx.has(key(k)) ? "open" : ""}><summary><span class="exstat ${s.ex[k] ? "done" : ""}" aria-label="${s.ex[k] ? "klaar" : "nog niet klaar"}">${s.ex[k] ? "✓" : ""}</span><h3>${x.title}${x.bonus ? `<span class="badge">Bonus</span>` : ""}</h3><span class="exchev" aria-hidden="true"></span></summary>
    <div class="exblock"><span class="num">1</span><div><h4>Opdracht</h4><ol class="howto">${x.task.map(t => `<li>${t}</li>`).join("")}</ol></div></div>
-   <div class="exblock ${x.start || x.copyText ? "" : "empty"}"><span class="num">2</span><div><h4>Bestand om op verder te werken</h4>${
+   <div class="exblock ${x.start || x.copyText || x.copyCode ? "" : "empty"}"><span class="num">2</span><div><h4>Bestand om op verder te werken</h4>${
      x.start ? `<a class="btn ghost dl" href="${x.start}" ${DOWNLOADS ? "download" : ""} data-dl>Download ${esc(x.start.split("/").pop())}</a><p class="dlnote">Downloaden werkt nog niet in deze voorbeeldversie. Op de echte site wel.</p>`
+     : x.copyCode ? `<p>${x.copyNote || "Kopieer deze code naar een nieuw bestand in " + prog + ":"}</p><div class="codeblock"><pre><code>${esc(x.copyCode)}</code></pre><button class="copycode" type="button">Kopieer de code</button></div>`
      : x.copyText ? `<p>Je begint met een nieuw, leeg document. Kopieer deze tekst:</p><div class="copybox" data-copy="${k}">${x.copyText}</div><button class="btn ghost" data-copybtn="${k}">Kopieer de tekst</button><span class="note" data-copymsg="${k}"></span>`
-     : (x.startNote || "Geen bestand: je begint met een nieuw, leeg document.")}</div></div>
+     : (x.startNote || c.startNote || "Geen bestand: je begint met een nieuw, leeg document.")}</div></div>
    <div class="exblock ${x.example ? "" : "empty"}"><span class="num">3</span><div><h4>Zo moet het eruitzien</h4>${
-     x.example ? `<div class="thumbwrap"><img class="thumb" src="${x.example.img}" alt="Eerste pagina van het voorbeeld van ${esc(x.title)}" loading="lazy">
+     x.example && x.example.out != null ? `${x.example.test ? `<div class="testrun"><b>Test jezelf.</b> ${x.example.test}</div>` : `<p>Voer je programma uit. Je uitvoer moet er zo uitzien:</p>`}<div class="uitvoer"><span>Uitvoer</span><pre>${esc(x.example.out).replace(/\[\[(.*?)\]\]/g, '<b class="typed">$1</b>')}</pre></div>${x.example.test ? `<p class="note">De <b class="typedlegend">vetgedrukte</b> waarden typ je zelf in.</p>` : ""}${x.example.note ? `<p class="note">${x.example.note}</p>` : ""}`
+     : x.example ? `<div class="thumbwrap"><img class="thumb" src="${x.example.img}" alt="Een pagina uit het voorbeeld van ${esc(x.title)}" loading="lazy">
        ${x.example.pdf ? `<div><a class="btn ghost" href="${x.example.pdf}" target="_blank" rel="noopener">Open het volledige voorbeeld (pdf)</a>${x.example.pages > 1 ? `<p class="note">Het voorbeeld heeft ${x.example.pages} pagina's.</p>` : ""}</div>` : ""}</div>`
      : "Bij deze oefening is er geen voorbeeld."}</div></div>
-   <div class="exblock"><span class="num">4</span><div><h4>Indienen</h4>${x.submit || "Dien je bestand in via de <b>uploadzone in Smartschool</b>."}</div></div>
-   <label class="donebox"><input type="checkbox" data-ex="${k}" ${s.ex[k] ? "checked" : ""}> Ik heb deze oefening ingediend</label></article>`).join("")}`;
-  panel.querySelectorAll("[data-ex]").forEach(b => b.onchange = () => { s.ex[b.dataset.ex] = b.checked; save(); refresh(); });
+   <div class="exblock"><span class="num">4</span><div><h4>Indienen</h4>${x.submit || c.submit || "Dien je bestand in via de <b>uploadzone in Smartschool</b>."}</div></div>
+   <label class="donebox"><input type="checkbox" data-ex="${k}" ${s.ex[k] ? "checked" : ""}> ${x.klas ? "Ik heb deze opdracht gemaakt" : "Ik heb deze oefening ingediend"}</label></details>`).join("")}`;
+  panel.querySelectorAll("details.ex").forEach(d => d.ontoggle = () => { const k = key(d.dataset.exk); d.open ? openEx.add(k) : openEx.delete(k); });
+  panel.querySelectorAll("[data-ex]").forEach(b => b.onchange = () => { s.ex[b.dataset.ex] = b.checked; save(); const y = scrollY; refresh(); scrollTo(0, y); });
   panel.querySelectorAll("[data-copybtn]").forEach(b => b.onclick = async () => {
     const k = b.dataset.copybtn, box = panel.querySelector(`[data-copy="${k}"]`), msg = panel.querySelector(`[data-copymsg="${k}"]`);
     try {
       if (window.ClipboardItem) await navigator.clipboard.write([new ClipboardItem({ "text/html": new Blob([box.innerHTML], { type: "text/html" }), "text/plain": new Blob([box.innerText], { type: "text/plain" }) })]);
       else await navigator.clipboard.writeText(box.innerText);
-      msg.textContent = " Gekopieerd! Plak de tekst in Word met ⌘ + V.";
+      msg.textContent = ` Gekopieerd! Plak de tekst in ${prog} met ⌘ + V.`;
     } catch (e) {
       const r = document.createRange(); r.selectNodeContents(box); const sel = getSelection(); sel.removeAllRanges(); sel.addRange(r);
       msg.textContent = " De tekst is geselecteerd. Druk nu op ⌘ + C.";
     }
   });
+  bindCode(panel);
   if (!DOWNLOADS) panel.querySelectorAll("[data-dl]").forEach(a => a.onclick = e => { e.preventDefault(); a.nextElementSibling.classList.add("show"); });
 }
 
@@ -204,7 +281,7 @@ function route() {
   const c = COURSES.find(x => h === x.id || h.startsWith(x.id + "-"));
   if (c && isOpen(c)) {
     const ch = h.length > c.id.length ? findChap(c, h.slice(c.id.length + 1)) : null;
-    if (ch) { step = 0; chapter(c, ch); } else course(c);
+    if (ch) { step = ch.theory ? 0 : hasEx(ch) ? 2 : 1; chapter(c, ch); } else course(c);
   } else home();
   scrollTo(0, 0);
 }

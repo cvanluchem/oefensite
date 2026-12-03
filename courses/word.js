@@ -103,7 +103,7 @@ ${IMG("dialoog-lettertype.png", "Dialoogvenster Lettertype met lettertype, teken
     copyText: "<p><b>School en vrije tijd</b></p><p>Jongeren brengen veel tijd door op school. Ze leren er nieuwe dingen, werken samen met klasgenoten en bereiden zich voor op hun toekomst. Naast school is vrije tijd ook belangrijk. In hun vrije tijd kunnen jongeren sporten, gamen, muziek luisteren of afspreken met vrienden. Een goede balans tussen school en ontspanning helpt om gemotiveerd en gezond te blijven.</p>",
     example: WV("vrije_tijd") },
   { title: "Opdracht 2: Sociale media",
-    task: ["Download het startbestand <b>sociale_media.docx</b>.", "Maak de titel “Sociale media” vet.", "Verander het lettertype van de titel.", "Maak de titel groter dan de rest van de tekst.", "Zet de woorden “sociale media” cursief in de hele tekst.", "Markeer de zin die begint met “Het is goed om te onthouden …” met een markeerkleur.", "Verander de kleur van het woord “vrienden” naar groen.", "Sla dit bestand op als <b>Sociale_Media_voornaam_naam</b> op het bureaublad van je computer."],
+    task: ["Download het startbestand <b>sociale_media.docx</b>.", "Maak de titel “Sociale media” vet.", "Verander het lettertype van de titel.", "Maak de titel groter dan de rest van de tekst.", "Zet de woorden “sociale media” cursief in de hele tekst. Tip: selecteer ze allemaal tegelijk door <kbd>⌘</kbd> ingedrukt te houden, en maak ze dan in één keer cursief.", "Markeer de zin die begint met “Het is goed om te onthouden …” met een markeerkleur.", "Verander de kleur van het woord “vrienden” naar groen.", "Sla dit bestand op als <b>Sociale_Media_voornaam_naam</b> op het bureaublad van je computer."],
     start: WS("sociale_media.docx"), example: WV("sociale_media") },
   { title: "Opdracht 3: A.S.Adventure",
     task: ["Download het startbestand <b>asadventure.docx</b>.", "Gebruik teksteffecten om de titel “A.S.Adventure” te laten opvallen.", "Zet de titel groter (20 pt).", "De eerste alinea is de inleiding. Zet deze alinea cursief en 11 pt groot.", "Zet de ondertitel “Geschiedenis” groter, vet en onderlijnd (17 pt).", "Zet de ondertitel “Ayacucho” groter, vet en onderlijnd (17 pt).", "Zet de ondertitels “Geschiedenis” en “Ayacucho” in een ander lettertype.", "Markeer in het groen de zin “Ayacucho is het huismerk van A.S.Adventure”.", "Zoek “for the planet-certificaat” en zet dit in een blauwe tekstkleur.", "Zoek het woord “missie”. Zet die volledige alinea in het vet en markeer ze met geel.", "Sla dit bestand op als <b>ASAdventure_voornaam_naam</b> op het bureaublad van je computer."],
@@ -160,7 +160,7 @@ window.COURSES.push(
 <tr><td>Eén woord</td><td>Dubbelklik op het woord.</td></tr>
 <tr><td>Een volledige alinea</td><td>Klik drie keer snel na elkaar in de alinea.</td></tr>
 <tr><td>Letter per letter</td><td>Houd <kbd>Shift</kbd> ingedrukt en gebruik de pijltjestoetsen.</td></tr>
-<tr><td>Alle tekst</td><td><kbd>⌘</kbd> + <kbd>A</kbd></td></tr></table>
+<tr><td>Alle tekst</td><td><kbd>⌘</kbd> + <kbd>A</kbd></td></tr><tr><td><b>Meerdere stukken die niet naast elkaar staan</b></td><td>Selecteer het eerste stuk. Houd daarna <kbd>⌘</kbd> ingedrukt en selecteer de volgende stukken (slepen of dubbelklikken). Zo kan je bv. alle keren dat een woord voorkomt in één keer vet zetten.</td></tr></table>
 <h3>Kopiëren, knippen en plakken</h3>
 <ul>
 <li><b>Kopiëren</b> (<kbd>⌘</kbd> + <kbd>C</kbd>): de tekst blijft staan, en een kopie gaat naar het klembord.</li>
@@ -224,6 +224,7 @@ ${IMG("lint.png", "Het lint: van tabblad naar groep naar knop. Voorbeeld: Start,
        e:"De menubalk staat op de Mac helemaal bovenaan het scherm (nummer 1 in het schema)."},
       {t:"mc", q:"Hoe selecteer je snel één woord?", o:["Dubbelklik op het woord","Klik één keer op het woord","Klik drie keer op het woord","Druk op ⌘ + A"], a:0,
        e:"Dubbelklik selecteert één woord. Drie keer klikken selecteert de hele alinea, ⌘ + A alle tekst."},
+      { t: "mc", q: "Je wil drie woorden die verspreid in je tekst staan tegelijk selecteren. Wat doe je?", o: ["Selecteer het eerste woord en houd ⌘ ingedrukt terwijl je de andere selecteert", "Houd Shift ingedrukt en klik op elk woord", "Druk op ⌘ + A", "Dat kan niet: je moet ze één voor één opmaken"], a: 0, e: "Met ⌘ ingedrukt voeg je extra stukken toe aan je selectie, ook als ze niet naast elkaar staan." },
       {t:"mc", q:"Je wil een zin verplaatsen naar een andere plek. Wat doe je?", o:["Knippen (⌘ + X) en plakken (⌘ + V)","Kopiëren (⌘ + C) en plakken (⌘ + V)","Ongedaan maken (⌘ + Z)","Alles selecteren (⌘ + A)"], a:0,
        e:"Bij knippen verdwijnt de zin op de oude plek. Bij kopiëren blijft hij staan en heb je hem twee keer."},
       {t:"mc", q:"Je plakt tekst van een website en ze ziet er helemaal anders uit dan je document. Wat kies je bij het plakoptie-icoontje?", o:["Alleen tekst behouden","Opmaak van bron behouden","Afbeelding","Niets, dat kan je niet aanpassen"], a:0,

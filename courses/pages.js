@@ -3,6 +3,7 @@
 const I = (n, alt, cls = "") => `<img class="shot ${cls}" src="img/pages/${n}.jpg" alt="${alt}" loading="lazy">`;
 const V = (n, pages = 1) => ({ img: `voorbeelden/pages/${n}.jpg`, pdf: `voorbeelden/pages/${n}.pdf`, pages });
 const S = n => `startbestanden/pages/${n}.pages`;
+const SHOT = (n, d) => `<div class="ph"><span class="phn">${n}</span><span>Schermafbeelding volgt: ${d}</span></div>`;
 const UPLOAD = "Dien je bestand in via de <b>uploadzone in Smartschool</b>.";
 
 window.COURSES.push({
@@ -10,17 +11,18 @@ window.COURSES.push({
  groups: [{ name: "", chapters: [
 
 /* ================= HOOFDSTUK 1 ================= */
-{ id: "h1", title: "1. Basishandelingen en tekenopmaak",
-  keys: [["⌘ + B", "Vet"], ["⌘ + I", "Cursief"], ["⌘ + U", "Onderstreept"], ["⌘ + C", "Kopiëren"], ["⌘ + V", "Plakken"], ["Option + Shift + ⌘ + V", "Plakken zonder opmaak (stijl aanpassen)"], ["Option + ⌘ + C", "Alleen de opmaak kopiëren"], ["Option + ⌘ + V", "Opmaak plakken op andere tekst"]],
-  intro: "Je leert de belangrijkste onderdelen van Pages kennen: openen, opslaan en tekst opmaken per teken.",
+{ id: "h1", title: "1. Basishandelingen",
+  keys: [["⌘ + spatie", "Spotlight openen (bv. om Pages te starten)"], ["⌘ + A", "Alles selecteren"], ["⌘ + C", "Kopiëren"], ["⌘ + X", "Knippen"], ["⌘ + V", "Plakken"], ["Option + Shift + ⌘ + V", "Plakken zonder opmaak (stijl aanpassen)"], ["⌘ + Z", "Ongedaan maken"], ["Shift + ⌘ + Z", "Opnieuw (ongedaan maken terugdraaien)"], ["⌘ + F", "Zoeken in je document"]],
+  intro: "Je leert Pages openen, een document starten en bewaren, en vlot werken met tekst: selecteren, kopiëren, knippen, plakken, ongedaan maken en zoeken.",
   goals: [
    "Ik kan Pages openen op mijn Mac en online via iCloud.com.",
    "Ik kan een nieuw document starten met een sjabloon.",
    "Ik kan mijn document een naam geven en een kopie downloaden.",
-   "Ik kan het lettertype, de grootte en de kleur van tekst aanpassen.",
-   "Ik kan tekst vet, cursief, onderstreept en doorgehaald zetten.",
-   "Ik kan tekst markeren, hoofdletters wijzigen en subscript of superscript gebruiken.",
-   "Ik kan tekst kopiëren en plakken, ook zonder opmaak, en opmaak kopiëren."],
+   "Ik kan een woord, een alinea of de hele tekst selecteren, en met ⌘ meerdere stukken tegelijk.",
+   "Ik kan tekst kopiëren, knippen en plakken, en ik ken het verschil tussen kopiëren en knippen.",
+   "Ik kan tekst plakken zonder opmaak.",
+   "Ik kan een handeling ongedaan maken en opnieuw doen.",
+   "Ik kan een woord zoeken en vervangen in mijn document."],
   theory: `
 <h2>1. Pages openen</h2>
 <div class="twocol"><div>
@@ -53,28 +55,116 @@ window.COURSES.push({
 </ul></div>
 <div>${I("menu-download-kopie", "Menu met Download een kopie, Stuur een kopie en Druk af", "small")}</div></div>
 
-<h2>4. Tekenopmaak</h2>
+<h2>4. Werken met tekst</h2>
+<h3>Selecteren</h3>
+<p>Voor je iets met tekst kan doen (kopiëren, opmaken …), moet je hem eerst <span class="hl">selecteren</span>.</p>
+<table class="info"><tr><th>Wat wil je selecteren?</th><th>Hoe?</th></tr>
+<tr><td>Eén woord</td><td>Dubbelklik op het woord.</td></tr>
+<tr><td>Een hele alinea</td><td>Klik drie keer snel na elkaar in de alinea.</td></tr>
+<tr><td>Een stuk tekst</td><td>Sleep met de muis over de tekst, of klik vooraan, houd <kbd>Shift</kbd> ingedrukt en klik achteraan.</td></tr>
+<tr><td>De hele tekst</td><td><kbd>⌘</kbd> + <kbd>A</kbd></td></tr><tr><td><b>Meerdere stukken die niet naast elkaar staan</b></td><td>Selecteer het eerste stuk. Houd daarna <kbd>⌘</kbd> ingedrukt en selecteer de volgende stukken (slepen of dubbelklikken). Zo kan je bv. alle keren dat een woord voorkomt in één keer vet zetten.</td></tr></table>
+
+<h3>Kopiëren, knippen en plakken</h3>
+<table class="info"><tr><th>Handeling</th><th>Wat gebeurt er?</th><th>Sneltoets</th></tr>
+<tr><td><b>Kopiëren</b></td><td>De tekst blijft staan. Er komt een kopie in het geheugen van je computer.</td><td><kbd>⌘</kbd> + <kbd>C</kbd></td></tr>
+<tr><td><b>Knippen</b></td><td>De tekst verdwijnt en gaat naar het geheugen. Zo <b>verplaats</b> je tekst.</td><td><kbd>⌘</kbd> + <kbd>X</kbd></td></tr>
+<tr><td><b>Plakken</b></td><td>De tekst uit het geheugen komt op de plaats van je cursor.</td><td><kbd>⌘</kbd> + <kbd>V</kbd></td></tr></table>
+<div class="tip"><b>Een alinea verplaatsen?</b> Selecteer de alinea, knip met <kbd>⌘</kbd> + <kbd>X</kbd>, klik op de nieuwe plaats en plak met <kbd>⌘</kbd> + <kbd>V</kbd>.</div>
+
+<h3>Plakken zonder opmaak</h3>
+<p>Kopieer je tekst van een website, dan neemt Pages ook de opmaak van die website mee: een ander lettertype, een andere kleur of grootte. Dat wil je meestal niet. Plak daarom <b>zonder opmaak</b>: de tekst neemt dan de stijl over van de plaats waar je plakt.</p>
+<ul>
+<li>Sneltoets: <kbd>Option</kbd> + <kbd>Shift</kbd> + <kbd>⌘</kbd> + <kbd>V</kbd></li>
+<li>Of via de menubalk: <b>Wijzig → Plak en pas stijl aan</b>.</li>
+</ul>
+${I("b1-wijzig", "Menu Wijzig met Plak en pas stijl aan en Zoek aangeduid", "small")}
+
+<h3>Ongedaan maken en opnieuw</h3>
+<p>Iets fout gedaan? Geen paniek. Met <kbd>⌘</kbd> + <kbd>Z</kbd> maak je je laatste handeling <b>ongedaan</b>. Druk meerdere keren om verder terug te gaan. Ging je te ver terug? Met <kbd>Shift</kbd> + <kbd>⌘</kbd> + <kbd>Z</kbd> doe je het <b>opnieuw</b>. Je vindt beide ook bovenaan in het menu <b>Wijzig</b>: daar heet ongedaan maken <b>Herstel</b>.</p>
+
+<h3>Zoeken</h3>
+<p>Met <kbd>⌘</kbd> + <kbd>F</kbd> (of <b>Wijzig → Zoek</b>) open je het venster <b>Zoek en vervang</b>. Typ het woord in het zoekvak: Pages duidt alle plaatsen aan waar het voorkomt en toont hoeveel keer het gevonden is. Met de pijltjes ga je van de ene plaats naar de volgende.</p>
+${I("b2-zoek", "Venster Zoek en vervang: het woord adventure is 4 keer gevonden", "wide")}
+
+<h3>Zoeken en vervangen</h3>
+<p>Wil je een woord overal in je tekst door een ander woord vervangen? Dan hoef je niet elke keer zelf te typen.</p>
+<ol class="howto">
+<li>Druk op <kbd>⌘</kbd> + <kbd>F</kbd>.</li>
+<li>Klik links op het <b>tandwiel</b> en kies <b>Zoek en vervang</b>. Er verschijnt een tweede vak: <b>Vervang</b>.</li>
+<li>Typ bij <b>Zoek</b> het woord dat weg moet en bij <b>Vervang</b> het nieuwe woord.</li>
+<li>Kies een knop:
+ <ul><li><b>Vervang alles:</b> alle keren in één klik.</li>
+ <li><b>Vervang en zoek:</b> vervangt deze keer en springt naar de volgende.</li>
+ <li><b>Vervang:</b> vervangt alleen deze keer.</li></ul></li>
+</ol>
+${I("b3-vervang", "Venster Zoek en vervang met het tandwiel en het vak Vervang aangeduid", "wide")}
+<div class="tip"><b>Let op met Vervang alles:</b> vervang je “kaas” door “gouda”, dan wordt “kaasschaaf” ook “goudaschaaf”. Twijfel je? Gebruik dan <b>Vervang en zoek</b> en kijk elke keer na.</div>
+
+<div class="tip"><b>Tip: rechtermuisklik.</b> Klik met twee vingers op je trackpad (of houd <kbd>Control</kbd> ingedrukt en klik) op geselecteerde tekst. Je krijgt een menu met o.a. Kopieer, Knip en Plak.</div>`,
+  quiz: [
+   { t: "mc", q: "Wat is het verschil tussen kopiëren en knippen?", o: ["Bij knippen verdwijnt de tekst op de oude plaats, bij kopiëren blijft hij staan", "Er is geen verschil", "Knippen werkt alleen bij afbeeldingen", "Bij kopiëren verdwijnt de tekst, bij knippen blijft hij staan"], a: 0, e: "Kopiëren laat de tekst staan. Knippen haalt hem weg: zo verplaats je tekst." },
+   { t: "mc", q: "Je wil drie woorden die verspreid in je tekst staan tegelijk selecteren. Wat doe je?", o: ["Selecteer het eerste woord en houd ⌘ ingedrukt terwijl je de andere selecteert", "Houd Shift ingedrukt en klik op elk woord", "Druk op ⌘ + A", "Dat kan niet: je moet ze één voor één opmaken"], a: 0, e: "Met ⌘ ingedrukt voeg je extra stukken toe aan je selectie, ook als ze niet naast elkaar staan." },
+   { t: "mc", q: "Hoe selecteer je één woord het snelst?", o: ["Dubbelklik op het woord", "Klik drie keer op het woord", "Druk op ⌘ + A", "Klik één keer op het woord"], a: 0, e: "Dubbelklikken selecteert één woord. Drie keer klikken selecteert de hele alinea." },
+   { t: "mc", q: "Je kopieert tekst van een website. Hoe plak je die zodat ze de stijl van jouw document overneemt?", o: ["Option + Shift + ⌘ + V", "⌘ + V", "Option + ⌘ + C", "⌘ + P"], a: 0, e: "Option + Shift + ⌘ + V = Plak en pas stijl aan. Gewoon ⌘ + V neemt de opmaak van de website mee." },
+   { t: "tf", q: "Met ⌘ + Z kan je ook meerdere handelingen na elkaar ongedaan maken.", a: true, e: "Juist: druk meerdere keren op ⌘ + Z om verder terug te gaan." },
+   { t: "volgorde", q: "Je wil een alinea naar een andere plaats verplaatsen. Zet de stappen in de juiste volgorde.", items: ["Selecteer de alinea.", "Knip met ⌘ + X.", "Klik op de nieuwe plaats.", "Plak met ⌘ + V."], e: "Eerst selecteren en knippen, dan je cursor op de nieuwe plaats zetten en plakken." },
+   { t: "mc", q: "In je tekst staat 12 keer “Gent”, maar het moet overal “Brugge” zijn. Wat doe je het snelst?", o: ["⌘ + F → tandwiel → Zoek en vervang → Vervang alles", "Elke keer zelf het woord overtypen", "⌘ + Z", "Alles selecteren en Brugge typen"], a: 0, e: "Met Zoek en vervang en de knop Vervang alles vervang je alle keren in één klik." },
+   { t: "tf", q: "Met Vervang en zoek vervang je alle keren in één klik.", a: false, e: "Vervang en zoek vervangt één keer en springt naar de volgende. Alle keren tegelijk = Vervang alles." },
+   { t: "vul", q: "Met ⌘ + F kan je een woord … in je document.", a: ["zoeken", "vinden", "opzoeken"], e: "⌘ + F opent het zoekvak. Pages toont alle plaatsen waar het woord voorkomt." },
+   { t: "tf", q: "In Pages online moet je je document zelf telkens opslaan, anders ben je je werk kwijt.", a: false, e: "Pages bewaart je wijzigingen automatisch terwijl je werkt." },
+   { t: "mc", q: "Je heet Lena Peeters. Welke bestandsnaam is juist voor de oefening Sociale media?", o: ["Sociale_Media_Lena_Peeters", "Sociale Media Lena Peeters", "Lena_Peeters_Sociale_Media", "sociale_media"], a: 0, e: "De opdracht vraagt Sociale_Media_voornaam_naam: eerst de naam van de oefening, dan je voornaam en je naam, met liggende streepjes." },
+   { t: "uitleg", q: "Leg uit waarom je tekst van een website best zonder opmaak plakt.",
+     kern: [{ t: "Anders neemt Pages de opmaak van de website mee.", w: ["website", "opmaak", "lettertype", "kleur", "meegenomen", "neemt mee", "overneemt"] },
+            { t: "Zonder opmaak krijgt de tekst de stijl van jouw document.", w: ["stijl", "document", "zelfde", "dezelfde", "past", "aangepast"] }],
+     model: "Als je gewoon plakt, neemt Pages de opmaak van de website mee (een ander lettertype, kleur of grootte). Plak je zonder opmaak, dan krijgt de tekst de stijl van de plaats in jouw document waar je plakt, en blijft alles mooi gelijk." }
+  ],
+  exercises: [
+   { title: "Oefening Inleiding",
+     task: ["Maak een nieuw, leeg bestand aan.", "Typ je naam en je klas in het document.", "Sla dit bestand op als <b>Inleiding_voornaam_naam</b>."],
+     start: null, example: null },
+   { title: "Oefening Knippen en plakken",
+     task: ["Maak een nieuw, leeg bestand aan.", "Kopieer de tekst hieronder en plak hem <b>zonder opmaak</b> in je document. Kijk: de rode kleur en het andere lettertype verdwijnen.", "De stappen van het recept staan door elkaar. Het nummer tussen haakjes op het einde van elke stap toont de juiste plaats. Zet de stappen in de juiste volgorde door te <b>knippen</b> (⌘ + X) en te <b>plakken</b> (⌘ + V). Verwijder daarna de nummers.", "Zoek met ⌘ + F hoeveel keer het woord “kaas” in de tekst staat. Typ dat aantal onderaan je document.", "Vervang daarna overal “hesp” door “ham” met <b>Zoek en vervang</b>.", "Verwijder de laatste zin “Smakelijk!” en zet hem terug met ⌘ + Z.", "Sla dit bestand op als <b>Tosti_voornaam_naam</b>."],
+     start: null, copyText: `<p style="font-family:Georgia,serif;color:#c0392b;font-size:18px"><b>Zo maak je een tosti</b></p>
+<p style="font-family:Georgia,serif;color:#c0392b">Leg de tweede boterham erop, met de beboterde kant naar buiten. (4)</p>
+<p style="font-family:Georgia,serif;color:#c0392b">Besmeer twee boterhammen aan één kant met boter. (1)</p>
+<p style="font-family:Georgia,serif;color:#c0392b">Bak de tosti 3 minuten in het tostiapparaat, tot de kaas gesmolten is. (5)</p>
+<p style="font-family:Georgia,serif;color:#c0392b">Leg een boterham met de beboterde kant naar onder. Leg er een sneetje kaas en een sneetje hesp op. (2)</p>
+<p style="font-family:Georgia,serif;color:#c0392b">Leg er nog een sneetje kaas bovenop. (3)</p>
+<p style="font-family:Georgia,serif;color:#c0392b">Snijd de tosti schuin door en eet hem warm op. Smakelijk! (6)</p>`, example: V("tosti") }
+  ] },
+
+/* ================= HOOFDSTUK 2 ================= */
+{ id: "h1b", title: "2. Tekenopmaak",
+  keys: [["⌘ + B", "Vet"], ["⌘ + I", "Cursief"], ["⌘ + U", "Onderstreept"], ["Option + ⌘ + C", "Alleen de opmaak kopiëren"], ["Option + ⌘ + V", "Opmaak plakken op andere tekst"]],
+  intro: "Met tekenopmaak pas je de opmaak per teken aan: lettertype, grootte, kleur, vet, cursief, markeren en meer.",
+  goals: [
+   "Ik kan het lettertype, de grootte en de kleur van tekst aanpassen.",
+   "Ik kan tekst vet, cursief, onderstreept en doorgehaald zetten.",
+   "Ik kan tekst markeren, hoofdletters wijzigen en subscript of superscript gebruiken.",
+   "Ik kan de opmaak van tekst kopiëren en op andere tekst plakken."],
+  theory: `
+<h2>1. Wat is tekenopmaak?</h2>
 <p>Bij <span class="hl">tekenopmaak</span> pas je de opmaak per teken aan: één woord of zelfs één letter kan vet, cursief of in een andere kleur staan. Niet alle opmaak werkt per teken: de achtergrondkleur van een pagina geldt bijvoorbeeld voor het hele document.</p>
 <p>Je vindt tekenopmaak in het <b>Opmaak-zijpaneel</b> rechts, onder het tabblad <b>Tekst</b>.</p>
-<h3>Lettertype en tekengrootte</h3>
+<h2>2. Lettertype en tekengrootte</h2>
 ${I("lettertype", "Lettertype Times, Regulier, 12 pt")}
 <ul>
 <li><b>Lettertype:</b> kies bv. Helvetica, Arial, Times New Roman of SF Pro.</li>
 <li><b>Tekengrootte:</b> in punten (pt). Typ een getal of gebruik de pijltjes. Grote tekst voor titels, kleinere voor de gewone tekst.</li>
 </ul>
-<h3>Tekenstijl</h3>
+<h2>3. Tekenstijl</h2>
 ${I("tekenstijl-knoppen", "Knoppen vet, cursief, onderstreept en tekstkleur")}
 <table class="info"><tr><th>Stijl</th><th>Wat doet het?</th><th>Sneltoets</th></tr>
 <tr><td><b>Vet</b></td><td>Tekst dikker en opvallender</td><td><kbd>⌘</kbd> + <kbd>B</kbd></td></tr>
 <tr><td><i>Cursief</i></td><td>Tekst schuin, voor een klemtoon of boektitels</td><td><kbd>⌘</kbd> + <kbd>I</kbd></td></tr>
 <tr><td><u>Onderstreept</u></td><td>Lijn onder de tekst</td><td><kbd>⌘</kbd> + <kbd>U</kbd></td></tr>
 <tr><td><s>Doorhalen</s></td><td>Lijn door de tekst: de tekst is geschrapt</td><td></td></tr></table>
-<h3>Tekstkleur en markeren</h3>
+<h2>4. Tekstkleur en markeren</h2>
 <ul>
 <li><b>Tekstkleur:</b> klik op het kleurvak onder de lettergrootte.</li>
 <li><b>Markeren</b> (zoals met een markeerstift): klik op het meer-icoon (<b>3 bolletjes</b>) en kies een <b>Tekstachtergrond</b>.</li>
 </ul>
-<h3>Meer tekstopties</h3>
+<h2>5. Meer tekstopties</h2>
 <div class="twocol"><div>
 <p>Selecteer de tekst en klik op het meer-icoon (<b>3 bolletjes</b>):</p>
 <ul>
@@ -85,31 +175,26 @@ ${I("tekenstijl-knoppen", "Knoppen vet, cursief, onderstreept en tekstkleur")}
 </ul></div>
 <div>${I("meer-tekstopties", "Venster Meer tekstopties met tekenafstand, basislijn en hoofdletters", "small")}</div></div>
 
-<h2>5. Kopiëren en plakken</h2>
+
+<h2>6. Opmaak kopiëren</h2>
+<p>Heb je een woord mooi opgemaakt en wil je dezelfde opmaak op andere tekst? Kopieer dan <b>alleen de opmaak</b>, niet de tekst zelf.</p>
 <table class="info"><tr><th>Wat wil je?</th><th>Sneltoets</th></tr>
-<tr><td>Kopiëren / plakken</td><td><kbd>⌘</kbd> + <kbd>C</kbd> / <kbd>⌘</kbd> + <kbd>V</kbd></td></tr>
-<tr><td>Plakken <b>zonder opmaak</b> (bv. tekst van een website): de tekst neemt de stijl over van de plek waar je plakt</td><td><kbd>Option</kbd> + <kbd>Shift</kbd> + <kbd>⌘</kbd> + <kbd>V</kbd></td></tr>
 <tr><td><b>Alleen de opmaak</b> kopiëren</td><td><kbd>Option</kbd> + <kbd>⌘</kbd> + <kbd>C</kbd></td></tr>
 <tr><td>Die opmaak plakken op andere tekst</td><td><kbd>Option</kbd> + <kbd>⌘</kbd> + <kbd>V</kbd></td></tr></table>
-<p>Opmaak kopiëren kan ook via de menubalk: <b>Opmaak → Kopieer stijl</b> en <b>Opmaak → Plak stijl</b>.</p>`,
+<p>Dit kan ook via de menubalk: <b>Opmaak → Kopieer stijl</b> en <b>Opmaak → Plak stijl</b>.</p>`,
   quiz: [
    { t: "mc", q: "Met welke sneltoets maak je tekst vet?", o: ["⌘ + B", "⌘ + V", "⌘ + I", "⌘ + U"], a: 0, e: "B staat voor bold (vet). ⌘ + I is cursief en ⌘ + U is onderstreept." },
-   { t: "match", q: "Koppel elke sneltoets aan wat hij doet.", p: [["⌘ + I", "Cursief"], ["⌘ + U", "Onderstreept"], ["⌘ + C", "Kopiëren"], ["⌘ + V", "Plakken"]], e: "Bekijk de tabellen bij Tekenstijl en Kopiëren en plakken." },
+   { t: "match", q: "Koppel elke sneltoets aan wat hij doet.", p: [["⌘ + I", "Cursief"], ["⌘ + U", "Onderstreept"], ["Option + ⌘ + C", "Alleen de opmaak kopiëren"], ["Option + ⌘ + V", "Opmaak plakken"]], e: "Bekijk de tabellen bij Tekenstijl en Opmaak kopiëren." },
    { t: "mc", q: "Waar vind je de opties voor tekenopmaak?", o: ["In het Opmaak-zijpaneel, tabblad Tekst", "In het tabblad Document", "In het menu Weergave", "Onder de knop Media"], a: 0, e: "Tekenopmaak staat in het Opmaak-zijpaneel rechts, onder het tabblad Tekst." },
    { t: "tf", q: "Tekenopmaak geldt altijd voor de hele pagina.", a: false, e: "Tekenopmaak pas je per teken aan: je kan zelfs één letter vet zetten." },
    { t: "mc", q: "In H₂O moet de 2 lager staan dan de tekst. Wat gebruik je?", o: ["Subscript", "Superscript", "Tekenafstand", "Doorhalen"], a: 0, e: "Subscript zet tekst lager dan de tekstlijn. Superscript zet tekst hoger, zoals bij 10²." },
-   { t: "mc", q: "Je kopieert tekst van een website. Hoe plak je die zodat ze de stijl van jouw document overneemt?", o: ["Option + Shift + ⌘ + V", "⌘ + V", "Option + ⌘ + C", "⌘ + P"], a: 0, e: "Option + Shift + ⌘ + V = Plak en pas stijl aan. Gewoon ⌘ + V neemt de opmaak van de website mee." },
    { t: "mc", q: "Hoe markeer je tekst zoals met een markeerstift?", o: ["Meer-icoon (3 bolletjes) → Tekstachtergrond", "Tekstkleur aanpassen", "Onderstreept aanzetten", "Tabblad Document → Achtergrond"], a: 0, e: "Markeren doe je via het meer-icoon in het Opmaak-zijpaneel: kies een Tekstachtergrond." },
    { t: "tf", q: "Met een negatieve tekenafstand komen de letters dichter bij elkaar.", a: true, e: "Juist. Een hoger getal zet ze verder uit elkaar, een negatief getal dichter bij elkaar." },
-   { t: "tf", q: "In Pages online moet je je document zelf telkens opslaan, anders ben je je werk kwijt.", a: false, e: "Pages bewaart je wijzigingen automatisch terwijl je werkt." },
-   { t: "mc", q: "Je heet Lena Peeters. Welke bestandsnaam is juist voor de oefening Sociale media?", o: ["Sociale_Media_Lena_Peeters", "Sociale Media Lena Peeters", "Lena_Peeters_Sociale_Media", "sociale_media"], a: 0, e: "De opdracht vraagt Sociale_Media_voornaam_naam: eerst de naam van de oefening, dan je voornaam en je naam, met liggende streepjes." }
+   { t: "mc", q: "Je wil een titel in hoofdletters zonder hem opnieuw te typen. Wat doe je?", o: ["Meer-icoon (3 bolletjes) → Hoofdletters", "Druk op Caps Lock", "Kies een groter lettertype", "Zet de titel vet"], a: 0, e: "Via het meer-icoon → Hoofdletters zet je bestaande tekst om naar hoofdletters." }
   ],
   exercises: [
-   { title: "Oefening Inleiding",
-     task: ["Maak een nieuw, leeg bestand aan.", "Typ je naam en je klas in het document.", "Sla dit bestand op als <b>Inleiding_voornaam_naam</b>."],
-     start: null, example: null },
    { title: "Oefening Sociale media",
-     task: ["Download het startbestand <b>sociale_media</b>.", "Maak de titel “Sociale media” vet.", "Verander het lettertype van de titel.", "Maak de titel groter dan de rest van de tekst.", "Zet de woorden “sociale media” cursief in de hele tekst.", "Markeer de zin die begint met “Het is goed om te onthouden…” met een markeerkleur.", "Verander de kleur van het woord “vrienden” naar groen.", "Sla dit bestand op als <b>Sociale_Media_voornaam_naam</b>."],
+     task: ["Download het startbestand <b>sociale_media</b>.", "Maak de titel “Sociale media” vet.", "Verander het lettertype van de titel.", "Maak de titel groter dan de rest van de tekst.", "Zet de woorden “sociale media” cursief in de hele tekst. Tip: selecteer ze allemaal tegelijk door <kbd>⌘</kbd> ingedrukt te houden, en maak ze dan in één keer cursief.", "Markeer de zin die begint met “Het is goed om te onthouden…” met een markeerkleur.", "Verander de kleur van het woord “vrienden” naar groen.", "Sla dit bestand op als <b>Sociale_Media_voornaam_naam</b>."],
      start: S("sociale_media"), example: V("sociale_media") },
    { title: "Oefening AS Adventure",
      task: ["Download het startbestand <b>as_adventure</b>.", "Laat de titel “A.S.Adventure” opvallen door een ander lettertype en een andere kleur te kiezen.", "Zet de titel groter (20 pt).", "De eerste alinea is de inleiding. Zet deze alinea cursief en 11 pt groot.", "Zet de ondertitel “Geschiedenis” groter, vet en onderlijnd (17 pt).", "Zet de ondertitel “Ayacucho” groter, vet en onderlijnd (17 pt).", "Zet de ondertitels “Geschiedenis” en “Ayacucho” in een ander lettertype.", "Markeer in het groen de zin “Ayacucho is het huismerk van A.S.Adventure”.", "Zoek “1% For the Planet-certificaat” en zet dit in een blauwe tekstkleur.", "Zoek het woord “missie”. Zet die volledige alinea in het vet en markeer ze geel.", "Sla dit bestand op als <b>ASAdventure_voornaam_naam</b>."],
@@ -118,12 +203,12 @@ ${I("tekenstijl-knoppen", "Knoppen vet, cursief, onderstreept en tekstkleur")}
      task: ["Maak een nieuw, leeg bestand aan.", "Typ de tekst uit het voorbeeld over of kopieer hem.", "Maak de titel vet en groter dan de rest van de tekst.", "Zet de cijfers in H₂O, CO₂ en O₂ in subscript.", "Zet de cijfers in 10² en 5³ in superscript.", "Zet de woorden “chemie” en “wiskunde” overal in de tekst cursief.", "Markeer de woorden “speciale notaties” met een markeerkleur.", "Verander de tekstkleur van het woord “wetenschap”.", "Sla dit bestand op als <b>Chemie_En_Wiskunde_voornaam_naam</b>."],
      start: null, example: V("chemie_en_wiskunde") },
    { title: "Oefening Recept", bonus: true,
-     task: ["Maak een nieuw, leeg bestand aan.", "Zoek online een recept van je favoriete eten.", "Kopieer dit recept naar je pagina en geef het zelf een opmaak.", "Sla dit bestand op als <b>Recept_voornaam_naam</b>."],
+     task: ["Maak een nieuw, leeg bestand aan.", "Zoek online een recept van je favoriete eten.", "Kopieer dit recept en plak het zonder opmaak in je document (Option + Shift + ⌘ + V).", "Geef het recept zelf een opmaak: lettertype, grootte, kleur, vet, cursief …", "Sla dit bestand op als <b>Recept_voornaam_naam</b>."],
      start: null, example: null }
   ] },
 
-/* ================= HOOFDSTUK 2 ================= */
-{ id: "h2", title: "2. Alinea-opmaak",
+/* ================= HOOFDSTUK 3 ================= */
+{ id: "h2", title: "3. Alinea-opmaak",
   keys: [["Shift + ⌘ + I", "Onzichtbare tekens tonen of verbergen"], ["Shift + Enter", "Zachte enter: nieuwe regel in dezelfde alinea"], ["⌘ + A", "Alles selecteren"]],
   intro: "Alinea-opmaak bepaalt hoe een volledig tekstblok eruitziet: uitlijning, inspringen, randen, afstand en kolommen.",
   goals: [
@@ -191,7 +276,7 @@ ${I("uitlijnen-verticaal", "Knoppen bovenaan, midden en onderaan uitlijnen")}
 <h2>7. Witruimte</h2>
 <div class="twocol"><div>
 <h3>Regelafstand</h3>
-<p>De ruimte tussen de regels <b>binnen</b> een alinea. Veelgebruikt: <b>1,0</b> (enkel), <b>1,15</b> (prettig leesbaar) en <b>1,5</b> (anderhalf).</p>
+<p>De ruimte tussen de regels <b>binnen</b> een alinea. Veelgebruikt: <b>1,0</b> (enkel), <b>1,2</b> (prettig leesbaar) en <b>1,5</b> (anderhalf).</p>
 <h3>Alinea-afstand</h3>
 <p><b>Voor alinea</b> zet witruimte boven de alinea, <b>Na alinea</b> eronder.</p>
 <div class="tip"><b>Tip:</b> gebruik <b>Na alinea</b> in plaats van meerdere keren op Enter te drukken. Zo blijft je lay-out overal gelijk.</div>
@@ -213,7 +298,7 @@ ${I("uitlijnen-verticaal", "Knoppen bovenaan, midden en onderaan uitlijnen")}
    { t: "mc", q: "Welk teken zie je bij een harde enter als de onzichtbare tekens aan staan?", o: ["¶", "↵", "Een blauw puntje", "→"], a: 0, e: "Een harde enter toont ¶. Een zachte enter toont ↵, een spatie een blauw puntje." },
    { t: "match", q: "Koppel elke uitlijning aan het voorbeeld waar ze past.", p: [["Links", "Gewone tekst (standaard)"], ["Gecentreerd", "Een titel of uitnodiging"], ["Rechts", "Datum of adres van de afzender"], ["Uitvullen", "Strakke kolommen zoals in een krant"]], e: "Bekijk de tabel bij Uitlijnen horizontaal." },
    { t: "mc", q: "Hoe maak je best ruimte tussen twee alinea's?", o: ["Na alinea instellen", "Meerdere keren op Enter drukken", "Regelafstand op 2 zetten", "Een zachte enter gebruiken"], a: 0, e: "Met Na alinea krijgt elke alinea precies dezelfde witruimte. Extra enters geven een slordige lay-out." },
-   { t: "mc", q: "Welke regelafstand noemen we anderhalf?", o: ["1,5", "1,15", "1,0", "2,0"], a: 0, e: "1,0 is enkel, 1,15 is prettig leesbaar en 1,5 is anderhalf." },
+   { t: "mc", q: "Welke regelafstand noemen we anderhalf?", o: ["1,5", "1,2", "1,0", "2,0"], a: 0, e: "1,0 is enkel, 1,2 is prettig leesbaar en 1,5 is anderhalf." },
    { t: "mc", q: "Bij inspringen ‘Eerste’ springt …", o: ["alleen de eerste regel in", "de hele alinea in vanaf links", "de hele alinea in vanaf rechts", "alleen de laatste regel in"], a: 0, e: "Eerste = alleen de allereerste regel van de alinea springt een stukje naar rechts." },
    { t: "tf", q: "Randverschuiving is de ruimte tussen de rand en de tekst.", a: true, e: "Juist. Hoe groter de randverschuiving, hoe meer ruimte tussen rand en tekst." },
    { t: "mc", q: "Waar stel je het aantal kolommen in?", o: ["Tabblad Tekst → Lay-out → Kolommen", "Tabblad Document → Papierformaat", "Menu Weergave → Kolommen", "Knop Tabel in de werkbalk"], a: 0, e: "Kolommen staan in het Opmaak-zijpaneel, tabblad Tekst, subtab Lay-out." }
@@ -223,7 +308,7 @@ ${I("uitlijnen-verticaal", "Knoppen bovenaan, midden en onderaan uitlijnen")}
      task: ["Download het startbestand <b>werelddierendag</b>.", "Geef de titel (= de eerste zin) deze opmaak: horizontaal centreren; lettertype Noteworthy, 15 pt; een vierkante rand van 2 pt in een felle roze kleur; afgeronde hoeken en een randverschuiving van 10 pt; een lichtroze alinea-achtergrond.", "Geef de rest van de tekst deze opmaak: lettertype Noteworthy, 12 pt; de volledige tekst springt 2 cm in van links (ook de eerste regel); een rand enkel aan de linkerkant: stippellijn, hetzelfde roze, 5 pt dik.", "Sla dit bestand op als <b>Werelddierendag_voornaam_naam</b>."],
      start: S("werelddierendag"), example: V("werelddierendag") },
    { title: "Oefening Gezonde voeding",
-     task: ["Download het startbestand <b>gezonde_voeding</b>.", "Zet overal de regelafstand op 1,15. Tip: met <kbd>⌘</kbd> + <kbd>A</kbd> selecteer je alles.", "Zet overal de alinea-afstand voor op 6 pt en na op 8 pt.", "Lijn de eerste alinea links uit en de tweede alinea uitgevuld.", "Geef de derde alinea een alineakleur naar keuze.", "Zet de eerste zin van elke alinea vet.", "Zet alle namen van voedingsmiddelen cursief.", "Voorzie zelf een titeltje bovenaan, geef het een leuke rand en centreer het.", "Laat de eerste alinea links 1 cm inspringen.", "Sla dit bestand op als <b>Gezonde_voeding_voornaam_naam</b>."],
+     task: ["Download het startbestand <b>gezonde_voeding</b>.", "Zet overal de regelafstand op 1,2. Tip: met <kbd>⌘</kbd> + <kbd>A</kbd> selecteer je alles.", "Zet overal de alinea-afstand voor op 6 pt en na op 8 pt.", "Lijn de eerste alinea links uit en de tweede alinea uitgevuld.", "Geef de derde alinea een alineakleur naar keuze.", "Zet de eerste zin van elke alinea vet.", "Zet alle namen van voedingsmiddelen cursief.", "Voorzie zelf een titeltje bovenaan, geef het een leuke rand en centreer het.", "Laat de eerste alinea links 1 cm inspringen.", "Sla dit bestand op als <b>Gezonde_voeding_voornaam_naam</b>."],
      start: S("gezonde_voeding"), example: V("gezonde_voeding") },
    { title: "Oefening Heelal", bonus: true,
      task: ["Download het startbestand <b>heelal</b>.", "Stel de regelafstand van de volledige tekst in op 1,5.", "Zet overal de alinea-afstand na op 12 pt.", "Laat de eerste alinea 1,5 cm links én rechts inspringen.", "Verwijder alle lege regels tussen de alinea's: die zijn nu overbodig.", "Zet de eerste alinea cursief.", "Geef de eerste zin van de eerste alinea een andere tekstkleur.", "Geef de volledige tweede alinea een alineakleur.", "Sla dit bestand op als <b>Heelal_voornaam_naam</b>."],
@@ -233,8 +318,8 @@ ${I("uitlijnen-verticaal", "Knoppen bovenaan, midden en onderaan uitlijnen")}
      start: S("boeken"), example: V("boeken", 3) }
   ] },
 
-/* ================= HOOFDSTUK 3 ================= */
-{ id: "h3", title: "3. Documentinstellingen",
+/* ================= HOOFDSTUK 4 ================= */
+{ id: "h3", title: "4. Documentinstellingen",
   keys: [["⌘ + P", "Printen"]],
   intro: "Je stelt de pagina zelf in: papierformaat, staand of liggend en een achtergrondkleur. Daarna print je of exporteer je als pdf.",
   goals: [
@@ -293,8 +378,8 @@ ${I("exporteer", "Knop Exporteer en verstuur", "small")}`,
      start: S("cocacola"), example: V("cocacola", 3) }
   ] },
 
-/* ================= HOOFDSTUK 4 ================= */
-{ id: "h4", title: "4. Afbeeldingen",
+/* ================= HOOFDSTUK 5 ================= */
+{ id: "h4", title: "5. Afbeeldingen",
   keys: [["⌘ + C", "Kopiëren (ook een afbeelding)"], ["⌘ + V", "Plakken (ook een afbeelding)"]],
   intro: "Met afbeeldingen ziet je document er aantrekkelijker uit. Je leert ze invoegen, de juiste grootte geven, bijsnijden en mooi plaatsen.",
   goals: [
@@ -388,12 +473,12 @@ ${I("exporteer", "Knop Exporteer en verstuur", "small")}`,
      start: null, example: null }
   ] },
 
-/* ================= HOOFDSTUK 5 ================= */
-{ id: "h5", title: "5. Alineastijlen",
+/* ================= HOOFDSTUK 6 ================= */
+{ id: "h5", title: "6. Alineastijlen",
   intro: "Met stijlen zien alle titels en alinea's in een lang document er exact hetzelfde uit, en maakt Pages zelf een inhoudsopgave.",
   goals: [
    "Ik kan uitleggen waarom stijlen handig zijn.",
-   "Ik weet welke stijl ik gebruik voor titel, ondertitel, koptekst 1, 2 en 3, hoofdtekst en bijschrift.",
+   "Ik weet welke stijl ik gebruik voor titel, ondertitel, koptekst, koptekst 2 en koptekst 3, hoofdtekst en bijschrift.",
    "Ik kan een stijl toepassen op een alinea.",
    "Ik kan een stijl aanpassen met de knop Werk bij.",
    "Ik kan een automatische inhoudsopgave invoegen."],
@@ -411,10 +496,10 @@ ${I("exporteer", "Knop Exporteer en verstuur", "small")}`,
 <table class="info"><tr><th>Stijl</th><th>Waarvoor?</th><th>In inhoudsopgave?</th><th>Vaak gebruikte opmaak</th></tr>
 <tr><td><b>Titel</b></td><td>Eén keer bovenaan de eerste pagina of op de cover</td><td>Nee</td><td>24–28 pt, vet, gecentreerd of links, accentkleur</td></tr>
 <tr><td><b>Ondertitel</b></td><td>Korte toelichting direct onder de titel</td><td>Nee</td><td>14–16 pt, cursief, donkergrijs</td></tr>
-<tr><td><b>Koptekst 1</b></td><td>Hoofdstukken</td><td>Ja</td><td>16–18 pt, vet, afstand voor 12 pt / na 6 pt</td></tr>
+<tr><td><b>Koptekst</b></td><td>Hoofdstukken</td><td>Ja</td><td>16–18 pt, vet, afstand voor 12 pt / na 6 pt</td></tr>
 <tr><td><b>Koptekst 2</b></td><td>Paragrafen en deelonderwerpen</td><td>Ja</td><td>13–14 pt, vet, voor 8 pt / na 4 pt</td></tr>
 <tr><td><b>Koptekst 3</b></td><td>Verdere opsplitsing</td><td>Ja</td><td>11–12 pt, vet, voor 8 pt / na 4 pt</td></tr>
-<tr><td><b>Hoofdtekst</b></td><td>De gewone leestekst</td><td>Nee</td><td>Strak lettertype (Helvetica, Arial), 10,5–11 pt, regelafstand 1,15–1,2, uitvullen</td></tr>
+<tr><td><b>Hoofdtekst</b></td><td>De gewone leestekst</td><td>Nee</td><td>Strak lettertype (Helvetica, Arial), 10,5–11 pt, regelafstand 1,2, uitvullen</td></tr>
 <tr><td><b>Bijschrift</b></td><td>Uitleg of bron onder een foto of tabel</td><td>Nee</td><td>9–10 pt, cursief, grijs</td></tr></table>
 
 <h2>3. Een stijl toepassen</h2>
@@ -423,7 +508,7 @@ ${I("exporteer", "Knop Exporteer en verstuur", "small")}`,
 <li>Klik ergens in de alinea of titel.</li>
 <li>Ga in het Opmaak-zijpaneel naar het tabblad <b>Tekst</b>.</li>
 <li>Klik bovenaan op het menu met de stijlnaam.</li>
-<li>Kies de stijl, bv. Titel of Koptekst 1.</li>
+<li>Kies de stijl, bv. Titel of Koptekst.</li>
 </ol></div>
 <div>${I("stijlmenu", "Stijlmenu met de stijl Hoofdtekst", "small")}</div></div>
 
@@ -434,7 +519,7 @@ ${I("exporteer", "Knop Exporteer en verstuur", "small")}`,
 <li><b>Goed:</b> je past één titel aan en klikt op <b>Werk bij</b>. Alle titels met die stijl veranderen mee.</li>
 </ul>
 <ol class="howto">
-<li>Klik in een tekst die al een stijl heeft (bv. Koptekst 1).</li>
+<li>Klik in een tekst die al een stijl heeft (bv. Koptekst).</li>
 <li>Pas de opmaak aan: lettertype, kleur, grootte …</li>
 <li>Achter de stijlnaam verschijnt een sterretje (*) en een knop <b>Werk bij</b>.</li>
 <li>Klik op <b>Werk bij</b>.</li>
@@ -448,33 +533,33 @@ ${I("exporteer", "Knop Exporteer en verstuur", "small")}`,
 <li>Kies in de menubalk <b>Voeg in → Inhoudsopgave → Document</b>.</li>
 <li>Pages maakt de inhoudsopgave op basis van je koppen.</li>
 </ol>
-<p>In het zijpaneel verschijnt een tabblad <b>Inhoudsopgave</b>. Daar kies je welke koppen erin komen, bv. alleen Koptekst 1.</p>
+<p>In het zijpaneel verschijnt een tabblad <b>Inhoudsopgave</b>. Daar kies je welke koppen erin komen, bv. alleen Koptekst.</p>
 <div class="tip"><b>Let op:</b> krijg je een melding dat er geen inhoudsopgave kan worden gemaakt? Dan hebben je tussentitels nog geen koptekststijl.</div>
 </div><div>${I("voeg-in-inhoudsopgave", "Menu Voeg in met Inhoudsopgave", "small")}</div></div>`,
   quiz: [
    { t: "mc", q: "Welke van deze is géén voordeel van stijlen?", o: ["Je maakt minder spellingsfouten", "Je werkt sneller", "Je document ziet er overal hetzelfde uit", "Pages kan een automatische inhoudsopgave maken"], a: 0, e: "De drie voordelen zijn snelheid, consistentie en een automatische inhoudsopgave. Spelling controleren stijlen niet." },
-   { t: "match", q: "Koppel elke stijl aan waarvoor je hem gebruikt.", p: [["Titel", "Eén keer bovenaan de eerste pagina"], ["Koptekst 1", "Hoofdstukken"], ["Koptekst 2", "Paragrafen"], ["Hoofdtekst", "De gewone leestekst"], ["Bijschrift", "Uitleg onder een foto"]], e: "Bekijk de tabel Welke stijl gebruik je?" },
-   { t: "tf", q: "De stijl Titel verschijnt in de inhoudsopgave.", a: false, e: "Alleen de koptekststijlen (Koptekst 1, 2, 3) komen in de inhoudsopgave." },
-   { t: "mc", q: "In de oefening Auto staat de kop “2.1 Ferrari F40”. Welke stijl krijgt die?", o: ["Koptekst 2", "Koptekst 1", "Koptekst 3", "Ondertitel"], a: 0, e: "2.1 is een paragraaf binnen hoofdstuk 2, dus Koptekst 2." },
+   { t: "match", q: "Koppel elke stijl aan waarvoor je hem gebruikt.", p: [["Titel", "Eén keer bovenaan de eerste pagina"], ["Koptekst", "Hoofdstukken"], ["Koptekst 2", "Paragrafen"], ["Hoofdtekst", "De gewone leestekst"], ["Bijschrift", "Uitleg onder een foto"]], e: "Bekijk de tabel Welke stijl gebruik je?" },
+   { t: "tf", q: "De stijl Titel verschijnt in de inhoudsopgave.", a: false, e: "Alleen de koptekststijlen (Koptekst, Koptekst 2 en Koptekst 3) komen in de inhoudsopgave." },
+   { t: "mc", q: "In de oefening Auto staat de kop “2.1 Ferrari F40”. Welke stijl krijgt die?", o: ["Koptekst 2", "Koptekst", "Koptekst 3", "Ondertitel"], a: 0, e: "2.1 is een paragraaf binnen hoofdstuk 2, dus Koptekst 2." },
    { t: "mc", q: "En “2.1.1 Het Motorblok”?", o: ["Koptekst 3", "Koptekst 2", "Hoofdtekst", "Bijschrift"], a: 0, e: "2.1.1 is een verdere opsplitsing, dus Koptekst 3." },
-   { t: "mc", q: "Je hebt een titel met Koptekst 1 aangepast. Hoe laat je alle andere Koptekst 1-titels meeveranderen?", o: ["Klik op Werk bij", "Pas ze één voor één aan", "Druk op ⌘ + S", "Kopieer de stijl met Option + ⌘ + C"], a: 0, e: "Met Werk bij pas je de stijl zelf aan, en dan veranderen alle titels met die stijl mee." },
+   { t: "mc", q: "Je hebt een titel met Koptekst aangepast. Hoe laat je alle andere Koptekst-titels meeveranderen?", o: ["Klik op Werk bij", "Pas ze één voor één aan", "Druk op ⌘ + S", "Kopieer de stijl met Option + ⌘ + C"], a: 0, e: "Met Werk bij pas je de stijl zelf aan, en dan veranderen alle titels met die stijl mee." },
    { t: "mc", q: "Hoe voeg je een inhoudsopgave in?", o: ["Voeg in → Inhoudsopgave → Document", "Opmaak → Kopieer stijl", "Weergave → Toon inhoudsopgave", "Document → Sectie"], a: 0, e: "Via de menubalk: Voeg in → Inhoudsopgave → Document." },
-   { t: "mc", q: "Pages meldt dat er geen inhoudsopgave kan worden gemaakt. Wat is het probleem?", o: ["Je tussentitels hebben geen koptekststijl", "Je document is te kort", "Je hebt geen titel", "Je document is niet opgeslagen"], a: 0, e: "De inhoudsopgave is gebaseerd op de koptekststijlen. Geef je tussentitels eerst Koptekst 1, 2 of 3." }
+   { t: "mc", q: "Pages meldt dat er geen inhoudsopgave kan worden gemaakt. Wat is het probleem?", o: ["Je tussentitels hebben geen koptekststijl", "Je document is te kort", "Je hebt geen titel", "Je document is niet opgeslagen"], a: 0, e: "De inhoudsopgave is gebaseerd op de koptekststijlen. Geef je tussentitels eerst Koptekst, Koptekst 2 of Koptekst 3." }
   ],
   exercises: [
    { title: "Oefening Auto",
-     task: ["Download het startbestand <b>auto</b>.", "Gebruik het Opmaak-zijpaneel → tabblad Tekst → alineastijlen.", "Stap 1: geef “LEGENDES VAN DE WEG” de stijl <b>Titel</b> en de zin eronder de stijl <b>Ondertitel</b>.", "Stap 2: geef de 5 hoofdstukken de stijl <b>Koptekst 1</b>: Inleiding, Italiaanse Volbloeden, Duitse Precisie, Britse Elegantie en Conclusie.", "Stap 3: geef de deelonderwerpen en automodellen (1.1, 1.2, 2.1, 2.2, 3.1, 3.2, 4.1) de stijl <b>Koptekst 2</b>.", "Stap 4: geef alle technische specificaties (2.1.1, 2.1.2, 2.2.1, 2.2.2, 3.1.1, 3.1.2, 3.2.1, 4.1.1) de stijl <b>Koptekst 3</b>.", "Sla dit bestand op als <b>auto_voornaam_naam</b>."],
+     task: ["Download het startbestand <b>auto</b>.", "Gebruik het Opmaak-zijpaneel → tabblad Tekst → alineastijlen.", "Stap 1: geef “LEGENDES VAN DE WEG” de stijl <b>Titel</b> en de zin eronder de stijl <b>Ondertitel</b>.", "Stap 2: geef de 5 hoofdstukken de stijl <b>Koptekst</b>: Inleiding, Italiaanse Volbloeden, Duitse Precisie, Britse Elegantie en Conclusie.", "Stap 3: geef de deelonderwerpen en automodellen (1.1, 1.2, 2.1, 2.2, 3.1, 3.2, 4.1) de stijl <b>Koptekst 2</b>.", "Stap 4: geef alle technische specificaties (2.1.1, 2.1.2, 2.2.1, 2.2.2, 3.1.1, 3.1.2, 3.2.1, 4.1.1) de stijl <b>Koptekst 3</b>.", "Sla dit bestand op als <b>auto_voornaam_naam</b>."],
      start: S("auto"), example: V("auto", 3) },
    { title: "Oefening GTA",
-     task: ["Download het startbestand <b>GTA</b>.", "Verander de stijl <b>Titel</b> naar 24 pt.", "Verander de stijl <b>Ondertitel</b> naar 18 pt.", "Verander de stijl <b>Koptekst 1</b> naar 16 pt, alinea-afstand na 12 pt en voor 6 pt.", "Verander de stijl <b>Koptekst 2</b> naar 14 pt, alinea-afstand na 12 pt en voor 6 pt.", "Verander de stijl <b>Koptekst 3</b> naar 12 pt, alinea-afstand na 6 pt en voor 2 pt. Verwijder de rand onder deze stijl.", "Verander de stijl <b>Hoofdtekst</b> naar regelafstand 1,2 en uitvullen.", "Controleer of de opmaak overal in je document is aangepast. Zo ja, dan heb je de stijlen goed gebruikt!", "Sla dit bestand op als <b>GTA_voornaam_naam</b>."],
+     task: ["Download het startbestand <b>GTA</b>.", "Verander de stijl <b>Titel</b> naar 24 pt.", "Verander de stijl <b>Ondertitel</b> naar 18 pt.", "Verander de stijl <b>Koptekst</b> naar 16 pt, alinea-afstand na 12 pt en voor 6 pt.", "Verander de stijl <b>Koptekst 2</b> naar 14 pt, alinea-afstand na 12 pt en voor 6 pt.", "Verander de stijl <b>Koptekst 3</b> naar 12 pt, alinea-afstand na 6 pt en voor 2 pt. Verwijder de rand onder deze stijl.", "Verander de stijl <b>Hoofdtekst</b> naar regelafstand 1,2 en uitvullen.", "Controleer of de opmaak overal in je document is aangepast. Zo ja, dan heb je de stijlen goed gebruikt!", "Sla dit bestand op als <b>GTA_voornaam_naam</b>."],
      start: S("gta"), example: V("gta", 8) },
    { title: "Uitbreiding oefening GTA", bonus: true,
      task: ["Werk verder op jouw GTA-bestand.", "Voorzie 4 afbeeldingen die bij de tekst passen. Zoek ze online, zet ze op een goede plaats en zorg voor een nette opmaak.", "Pas de stijlen <b>Titel</b> en <b>Ondertitel</b> aan naar iets wat je zelf kiest.", "Lees in de theorie hoe je een inhoudsopgave maakt.", "Voeg vooraan, na de ondertitel, een inhoudsopgave toe.", "Sla dit bestand op als <b>GTAuitbreiding_voornaam_naam</b>."],
      start: null, startNote: "Je werkt verder op je eigen GTA-bestand.", example: null }
   ] },
 
-/* ================= HOOFDSTUK 6 ================= */
-{ id: "h6", title: "6. Opsomming en nummering",
+/* ================= HOOFDSTUK 7 ================= */
+{ id: "h6", title: "7. Opsomming en nummering",
   keys: [["Tab", "Lijstpunt een niveau dieper zetten"], ["Shift + Tab", "Lijstpunt een niveau terugzetten"]],
   intro: "Je zet informatie overzichtelijk in een lijst: met bolletjes als de volgorde niet uitmaakt, met nummers als ze wel belangrijk is.",
   goals: [
@@ -529,14 +614,16 @@ ${I("exporteer", "Knop Exporteer en verstuur", "small")}`,
      start: S("citytrip"), example: V("citytrip") }
   ] },
 
-/* ================= HOOFDSTUK 7 ================= */
-{ id: "h7", title: "7. Kop- en voettekst",
+/* ================= HOOFDSTUK 8 ================= */
+{ id: "h7", title: "8. Kop- en voettekst",
+  keys: [["⌘ + Enter", "Pagina-einde invoegen"]],
   intro: "Wat je in de kop- of voettekst zet, staat automatisch op elke pagina: een titel, je naam, een paginanummer …",
   goals: [
    "Ik kan uitleggen wat een koptekst en een voettekst is.",
    "Ik kan tekst in de kop- en voettekst zetten.",
    "Ik kan een automatisch paginanummer invoegen.",
-   "Ik kan de kop- en voettekst verbergen op de eerste pagina."],
+   "Ik kan de kop- en voettekst verbergen op de eerste pagina.",
+   "Ik kan een pagina-einde invoegen, zodat een nieuw deel op een nieuwe pagina begint."],
   theory: `
 <h2>1. Wat is een kop- en voettekst?</h2>
 <p>Een <b>koptekst</b> (bovenaan) en een <b>voettekst</b> (onderaan) zijn vaste zones buiten de gewone tekst. Wat je erin zet, staat <span class="hl">automatisch op elke pagina</span>.</p>
@@ -567,13 +654,23 @@ ${I("exporteer", "Knop Exporteer en verstuur", "small")}`,
 </ol>
 <p>De kop- en voettekst verdwijnen van je voorblad, en de nummering loopt op pagina 2 gewoon verder. Hier kan je ook de notatie van de paginanummers aanpassen.</p>
 <div class="tip"><b>Extra:</b> werk je met meerdere secties, dan kan elke sectie een eigen kop- en voettekst krijgen, bv. de titel van het hoofdstuk.</div>
-</div><div>${I("sectie-kop-voet", "Tabblad Sectie met Verberg op eerste pagina van sectie en paginanummering", "small")}</div></div>`,
+</div><div>${I("sectie-kop-voet", "Tabblad Sectie met Verberg op eerste pagina van sectie en paginanummering", "small")}</div></div>
+
+<h2>5. Een nieuwe pagina beginnen: pagina-einde</h2>
+<p>Wil je dat een nieuw deel (bv. een nieuw hoofdstuk) bovenaan een nieuwe pagina begint? Druk dan <b>niet</b> een heleboel keren op Enter. Zodra je iets aanpast, schuift alles weer op. Voeg een <span class="hl">pagina-einde</span> in:</p>
+<ol class="howto">
+<li>Klik vlak vóór de titel die op een nieuwe pagina moet beginnen.</li>
+<li>Kies in de menubalk <b>Voeg in → Pagina-einde</b>, of druk op <kbd>⌘</kbd> + <kbd>Enter</kbd>.</li>
+</ol>
+${I("k1-pagina-einde", "Menu Voeg in met Pagina-einde en de sneltoets ⌘ Enter aangeduid", "small")}
+<div class="tip"><b>Tip:</b> met de onzichtbare tekens (<kbd>Shift</kbd> + <kbd>⌘</kbd> + <kbd>I</kbd>) zie je waar een pagina-einde staat. Wil je het weg? Zet je cursor erachter en druk op de wistoets.</div>`,
   quiz: [
    { t: "match", q: "Waar zet je dit meestal: in de koptekst of in de voettekst?", p: [["De titel van het document", "Koptekst"], ["Het paginanummer", "Voettekst"], ["Je klas en de datum", "Koptekst"], ["De naam van de school", "Voettekst"]], e: "Bekijk de tabel met de typische inhoud van kop- en voettekst." },
    { t: "tf", q: "Wat je in de koptekst zet, verschijnt automatisch op elke pagina.", a: true, e: "Juist, daarom zijn kop- en voetteksten zo handig." },
    { t: "tf", q: "Paginanummers typ je best zelf in elke voettekst.", a: false, e: "Nooit zelf typen: kies Voeg paginanummer in, dan nummert Pages automatisch." },
    { t: "mc", q: "Hoeveel vakken heeft een kop- of voettekst?", o: ["3: links, midden en rechts", "1", "2: links en rechts", "4"], a: 0, e: "Je krijgt drie vakken: links, midden en rechts." },
    { t: "mc", q: "Hoe zorg je dat je voorblad geen kop- en voettekst heeft?", o: ["Document → Sectie → Verberg op eerste pagina van sectie", "De tekst op pagina 1 wissen", "Een nieuw document maken voor het voorblad", "Tekst → Lay-out → Geen rand"], a: 0, e: "Vink bij Document → Sectie de optie Verberg op eerste pagina van sectie aan." },
+   { t: "mc", q: "Je wil dat elk hoofdstuk bovenaan een nieuwe pagina begint. Wat doe je?", o: ["Voeg in → Pagina-einde vóór elke hoofdstuktitel", "Op Enter drukken tot je op een nieuwe pagina bent", "Een nieuw document maken per hoofdstuk", "De alinea-afstand voor heel groot maken"], a: 0, e: "Met een pagina-einde begint de tekst erna altijd op een nieuwe pagina, ook als je later tekst toevoegt." },
    { t: "mc", q: "De oefening vraagt “Pagina 1 van 3”. Wat kies je?", o: ["Een paginanummer met de indeling 1 van 5", "Je typt “Pagina 1 van 3” zelf", "Een inhoudsopgave", "Een eenvoudig paginanummer 1, 2, 3"], a: 0, e: "Kies de indeling met ‘van’. Pages vult het juiste aantal pagina's zelf in." }
   ],
   exercises: [
@@ -581,12 +678,12 @@ ${I("exporteer", "Knop Exporteer en verstuur", "small")}`,
      task: ["Open je eerder gemaakte document over Coca-Cola of over de sportauto's.", "Koptekst: typ in het linkervak <b>Schooljaar 2026-2027</b> en in het rechtervak <b>ICT - SJSP</b>.", "Voettekst: voeg in het middelste vak het automatische paginanummer in met de indeling <b>Pagina X van Y</b> (bv. Pagina 1 van 3).", "Selecteer de tekst in de kop- en voettekst en maak hem 9 pt groot en donkergrijs.", "Sla dit bestand op als <b>kopvoet_voornaam_naam</b>."],
      start: null, startNote: "Je werkt verder op je eigen Coca-Cola- of auto-bestand.", example: V("kopvoet", 3) },
    { title: "Boekverslag", bonus: true,
-     task: ["Maak een nieuw document <b>boek_voornaam_naam</b> en kies een boek.", "Pagina 1 (titelpagina): typ “Boekverslag” en de titel van je boek in de stijl <b>Titel</b>, je naam eronder in de stijl <b>Ondertitel</b>, en voeg een afbeelding toe (bv. de cover).", "Pagina 2 en verder: maak 3 subtitels in de stijl <b>Koptekst 1</b>: inhoud, personages en prijzen. Laat Gemini een tekst van minstens 2 pagina's over je boek schrijven en zet die eronder.", "Koptekst: rechts de titel van het boek in cursief, links “SJSP ICT”.", "Voettekst: rechts een eenvoudig paginanummer (1, 2, 3 …), links je naam.", "Verberg de kop- en voettekst op de eerste pagina.", "Kies zelf de opmaak van je tekst, titels en subtitels. Doe dat door de <b>stijl</b> aan te passen, niet de tekst zelf."],
+     task: ["Maak een nieuw document <b>boek_voornaam_naam</b> en kies een boek.", "Pagina 1 (titelpagina): typ “Boekverslag” en de titel van je boek in de stijl <b>Titel</b>, je naam eronder in de stijl <b>Ondertitel</b>, en voeg een afbeelding toe (bv. de cover).", "Pagina 2 en verder: maak 3 subtitels in de stijl <b>Koptekst</b>: inhoud, personages en prijzen. Laat Gemini een tekst van minstens 2 pagina's over je boek schrijven en zet die eronder.", "Koptekst: rechts de titel van het boek in cursief, links “SJSP ICT”.", "Voettekst: rechts een eenvoudig paginanummer (1, 2, 3 …), links je naam.", "Verberg de kop- en voettekst op de eerste pagina.", "Kies zelf de opmaak van je tekst, titels en subtitels. Doe dat door de <b>stijl</b> aan te passen, niet de tekst zelf."],
      start: null, example: null }
   ] },
 
-/* ================= HOOFDSTUK 8 ================= */
-{ id: "h8", title: "8. Tabellen",
+/* ================= HOOFDSTUK 9 ================= */
+{ id: "h8", title: "9. Tabellen",
   intro: "Met een tabel zet je gegevens overzichtelijk in rijen en kolommen, zoals een lesrooster of een vergelijking.",
   goals: [
    "Ik ken de begrippen kolom, rij, cel en koprij.",
@@ -641,6 +738,112 @@ ${I("exporteer", "Knop Exporteer en verstuur", "small")}`,
    { title: "Oefening Vergelijking spelconsoles", bonus: true,
      task: ["Maak een nieuw bestand <b>Spelconsoles_voornaam_naam</b>.", "Zet de gegevens uit het voorbeeld (specificaties en prijzen van PlayStation 5 Pro, Xbox Series X en Nintendo Switch 2) in een tabel.", "Geef de tabel zelf een opmaak.", "Sla dit bestand op als <b>Spelconsoles_voornaam_naam</b>."],
      start: null, example: V("spelconsoles") }
+  ] },
+/* ================= HOOFDSTUK 10 ================= */
+{ id: "h9", title: "10. Synthese: inflatie en de index", review: 10,
+  intro: "Geen nieuwe theorie: in één grote oefening gebruik je alles wat je in hoofdstuk 1 tot 9 leerde. Loop je vast? Kijk terug in de theorie van dat hoofdstuk.",
+  goals: [
+   "Ik kan tekst plakken zonder opmaak, verplaatsen en zoeken (H1).",
+   "Ik kan tekenopmaak toepassen en opmaak kopiëren (H2).",
+   "Ik kan een alinea opmaken met inspringen, een rand, een achtergrond en een zachte enter (H3).",
+   "Ik kan mijn document als pdf exporteren (H4).",
+   "Ik kan een afbeelding invoegen, de grootte instellen, bijsnijden en de tekstomloop kiezen (H5).",
+   "Ik kan stijlen toepassen en aanpassen met Werk bij (H6).",
+   "Ik kan een opsomming en een nummering met subpunten maken (H7).",
+   "Ik kan een kop- en voettekst met een paginanummer invoegen, ze verbergen op de eerste pagina en een pagina-einde gebruiken (H8).",
+   "Ik kan een tabel maken, cellen samenvoegen en de tekst in cellen uitlijnen (H9)."],
+  theory: null,
+  quiz: [
+   { t: "mc", q: "Je plakt de tekst over inflatie in je document, maar hij heeft een vreemd lettertype. Hoe had je beter geplakt?", o: ["Option + Shift + ⌘ + V", "⌘ + V", "Option + ⌘ + V", "⌘ + C"], a: 0, e: "Plak en pas stijl aan (Option + Shift + ⌘ + V) plakt zonder de opmaak van de bron." },
+   { t: "volgorde", q: "De alinea over deflatie staat op de verkeerde plaats. Zet de stappen in de juiste volgorde.", items: ["Selecteer de alinea.", "Knip met ⌘ + X.", "Klik aan het einde van deel 1.", "Plak met ⌘ + V."], e: "Verplaatsen = selecteren, knippen, cursor op de nieuwe plaats, plakken." },
+   { t: "mc", q: "Je wil zien of er lege alinea's tussen je tekst staan. Wat doe je?", o: ["Onzichtbare tekens tonen met Shift + ⌘ + I", "Alles selecteren met ⌘ + A", "De regelafstand verhogen", "Inzoomen"], a: 0, e: "Met de onzichtbare tekens zie je elke enter als ¶. Twee ¶ na elkaar = een lege alinea." },
+   { t: "mc", q: "Alle titels met Koptekst moeten een andere kleur krijgen. Wat is de snelste manier?", o: ["Eén titel aanpassen en op Werk bij klikken", "Elke titel apart aanpassen", "De opmaak kopiëren met Option + ⌘ + C", "Alles selecteren en een kleur kiezen"], a: 0, e: "Met Werk bij pas je de stijl zelf aan: alle titels met die stijl veranderen mee." },
+   { t: "mc", q: "Elk deel van de tekst moet op een nieuwe pagina beginnen. Wat zet je vóór elke titel met de stijl Koptekst?", o: ["Een pagina-einde (Voeg in → Pagina-einde)", "Een paar keer Enter", "Een zachte enter", "Een lege tabel"], a: 0, e: "Een pagina-einde zorgt dat de tekst erna altijd op een nieuwe pagina begint." },
+   { t: "mc", q: "Op pagina 1 mag geen kop- en voettekst staan. Waar stel je dat in?", o: ["Document → Sectie → Verberg op eerste pagina van sectie", "Je wist de tekst op pagina 1", "Tekst → Lay-out", "Orden → Tekstomloop"], a: 0, e: "Vink bij Document → Sectie de optie Verberg op eerste pagina van sectie aan." },
+   { t: "mc", q: "In de inleiding wil je een nieuwe regel, maar de rand en de achtergrond moeten doorlopen. Wat gebruik je?", o: ["Een zachte enter: Shift + Enter", "Een gewone Enter", "Tab", "Een pagina-einde"], a: 0, e: "Een zachte enter maakt een nieuwe regel in dezelfde alinea. De alinea-opmaak loopt dus door." },
+   { t: "mc", q: "Je hebt “koopkracht” vet en blauw gemaakt. Hoe geef je de andere keren snel dezelfde opmaak?", o: ["Option + ⌘ + C en daarna Option + ⌘ + V", "⌘ + C en daarna ⌘ + V", "⌘ + B en daarna een kleur", "Werk bij"], a: 0, e: "Option + ⌘ + C kopieert alleen de opmaak. Met Option + ⌘ + V plak je ze op andere tekst." },
+   { t: "mc", q: "Hoe zet je “ste” in 20ste hoger dan de rest van de tekst?", o: ["Basislijn → Superscript", "Basislijn → Subscript", "Tekenafstand verhogen", "Een kleiner lettertype kiezen"], a: 0, e: "Superscript zet tekst hoger dan de tekstlijn." },
+   { t: "match", q: "Opsomming of nummering? Koppel elke lijst uit de tekst.", p: [["De oorzaken van inflatie", "Opsomming"], ["De stappen van de index", "Nummering"], ["De begrippenlijst als lijst", "Opsomming"], ["Een top 5 van de grootste prijsstijgingen", "Nummering"]], e: "Is de volgorde belangrijk, dan gebruik je een nummering. Anders een opsomming." },
+   { t: "mc", q: "Hoe maak je van “Pensioenen” een subpunt onder stap 4?", o: ["Druk op Tab", "Druk op Shift + Tab", "Druk op Shift + Enter", "Druk op Enter"], a: 0, e: "Tab laat een lijstpunt een niveau dieper springen." },
+   { t: "mc", q: "De titel van je tabel moet over de 4 kolommen lopen. Wat doe je?", o: ["Selecteer de 4 cellen van rij 1 en kies Voeg cellen samen", "Maak de eerste kolom breder", "Voeg een kolom toe", "Kies een andere tabelstijl"], a: 0, e: "Cellen samenvoegen maakt van meerdere cellen één grote cel." },
+   { t: "mc", q: "De afbeelding moet 6 cm breed worden zonder uitgerekt te worden. Wat doe je?", o: ["Tabblad Orden → Grootte, breedte 6 cm met Handhaaf verhoudingen aangevinkt", "Aan een zijgreep slepen tot ongeveer 6 cm", "Een masker gebruiken", "Tekstomloop op Rondom zetten"], a: 0, e: "Met Handhaaf verhoudingen past Pages de hoogte zelf mee aan." },
+   { t: "mc", q: "Waar zet je de begrippenlijst in 2 kolommen?", o: ["Tabblad Tekst → Lay-out → Kolommen", "Knop Tabel in de werkbalk", "Tabblad Document", "Tabblad Orden"], a: 0, e: "Kolommen stel je in bij Tekst → Lay-out." },
+   { t: "mc", q: "Hoe maak je van je document een pdf?", o: ["Delen → Exporteer en verstuur… → pdf", "De naam eindigen op .pdf", "⌘ + S", "Download een kopie als Pages-bestand"], a: 0, e: "Via Delen kies je Exporteer en verstuur… en daarna pdf." }
+  ],
+  exercises: [
+   { title: "Synthese-oefening Inflatie en de index",
+     task: [
+     "<b class=\"tg\">Start</b> Maak een nieuw, leeg document (<b>Eenvoudig → Leeg</b>) en noem het <b>Inflatie_voornaam_naam</b>.",
+     "<b class=\"tg\">Start</b> Kopieer de tekst hieronder en plak hem <b>zonder opmaak</b> in je document.",
+     "<b class=\"tg\">Start</b> Toon de onzichtbare tekens. Staan er lege alinea's (twee ¶ na elkaar)? Verwijder ze. Witruimte maak je straks met de alinea-afstand.",
+     "<b class=\"tg\">Start</b> De alinea die begint met “Het omgekeerde van inflatie heet deflatie” staat in deel 2, maar hoort aan het einde van deel 1. Verplaats hem met knippen en plakken.",
+     "<b class=\"tg\">Stijlen</b> Geef de eerste regel de stijl <b>Titel</b> en zet hem via het meer-icoon volledig in <b>hoofdletters</b>. Geef “Waarom wordt alles duurder?” de stijl <b>Ondertitel</b>.",
+     "<b class=\"tg\">Stijlen</b> Geef de 5 genummerde delen en “Begrippenlijst” de stijl <b>Koptekst</b>. Geef 4.1 en 4.2 de stijl <b>Koptekst 2</b>.",
+     "<b class=\"tg\">Stijlen</b> Pas de stijl <b>Koptekst</b> aan: een kleur naar keuze en alinea-afstand voor 12 pt. Klik op <b>Werk bij</b>, zodat alle titels meeveranderen.",
+     "<b class=\"tg\">Stijlen</b> Pas de stijl <b>Hoofdtekst</b> aan: uitvullen, regelafstand 1,2 en alinea-afstand na 8 pt. Klik op <b>Werk bij</b>.",
+     "<b class=\"tg\">Alinea</b> Inleiding (de alinea onder de ondertitel): 1 cm inspringen bij <b>Eerste</b>, <b>Links</b> en <b>Rechts</b>, cursief, een rand <b>enkel links</b> van 3 pt in een kleur naar keuze en een lichte alinea-achtergrond.",
+     "<b class=\"tg\">Alinea</b> Zet in de inleiding na “en dat klopt ook.” een <b>zachte enter</b>, zodat de volgende zin op een nieuwe regel begint, maar in dezelfde alinea blijft.",
+     "<b class=\"tg\">Tekens</b> Zoek het woord “koopkracht”. Maak het de eerste keer vet en geef het een kleur. Kopieer die opmaak en plak ze op alle andere keren dat “koopkracht” in de tekst staat.",
+     "<b class=\"tg\">Tekens</b> Markeer de zin over de Europese Centrale Bank.",
+     "<b class=\"tg\">Tekens</b> Zet in “20ste eeuw” alleen “ste” in superscript (20<sup>ste</sup>).",
+     "<b class=\"tg\">Lijsten</b> Maak van de 3 oorzaken in deel 3 een <b>opsomming</b> met een symbool naar keuze.",
+     "<b class=\"tg\">Lijsten</b> Maak van de 4 stappen in deel 4 een <b>nummering</b>. Maak van “Pensioenen” en “Werkloosheidsuitkeringen” subpunten onder stap 4.",
+     "<b class=\"tg\">Tabel</b> Zet de gegevens van het winkelmandje (onder “Voorbeeld: …”) in een tabel met 4 kolommen. Rij 1 is 1 grote cel met de titel “Het winkelmandje van de familie Peeters (fictief)”. Rij 2 is de koprij. Verwijder daarna de losse regels tekst.",
+     "<b class=\"tg\">Tabel</b> Voeg onderaan een rij toe: Krant – 2,50 euro – 2,60 euro – 4%.",
+     "<b class=\"tg\">Tabel</b> Zet de koprij vet met een lichte achtergrondkleur. Lijn de bedragen en de procenten rechts uit. Zet alle cellen verticaal in het midden.",
+     "<b class=\"tg\">Afbeelding</b> Zoek online een afbeelding van een winkelmandje of een kassaticket en zet ze in deel 2. Geef ze een breedte van 6 cm zonder ze te vervormen, snij ze bij met een masker, kies tekstomloop <b>Rondom</b> en geef ze een schaduw.",
+     "<b class=\"tg\">Begrippen</b> Zet in de begrippenlijst telkens alleen het begrip (het woord voor de dubbelpunt) cursief. Zet de begrippenlijst in 2 kolommen.",
+     "<b class=\"tg\">Kop/voet</b> Zet vóór elke titel met de stijl <b>Koptekst</b> een <b>pagina-einde</b>, zodat elk deel op een nieuwe pagina begint. Op pagina 1 staan dan alleen de titel, de ondertitel en de inleiding.",
+     "<b class=\"tg\">Kop/voet</b> Koptekst: links “Inflatie en index”, rechts je naam en je klas. Voettekst: links “ICT - SJSP”, rechts “Pagina” met daarachter het automatische paginanummer met de indeling <b>1 van 5</b> (bv. Pagina 2 van 7).",
+     "<b class=\"tg\">Kop/voet</b> Verberg de kop- en voettekst op de eerste pagina.",
+     "<b class=\"tg\">Document</b> Controleer of je document op A4 staat, staand. Exporteer het als <b>pdf</b> met dezelfde naam. Je dient zowel de <b>pdf</b> als het <b>Pages-bestand</b> in."],
+     start: null, copyText: `<p>Inflatie en de index</p>
+<p>Waarom wordt alles duurder?</p>
+<p>Een broodje, een cinematicket of een volle tank: bijna elk jaar betaal je er een beetje meer voor. Je ouders zeggen vaak dat alles vroeger goedkoper was, en dat klopt ook. In deze tekst lees je wat inflatie is, hoe we ze meten en hoe België ervoor zorgt dat lonen en uitkeringen meestijgen met de prijzen.</p>
+<p>1. Wat is inflatie?</p>
+<p>Inflatie betekent dat de prijzen van goederen en diensten in het algemeen stijgen. Het gaat dus niet over één product dat duurder wordt, maar over de meeste dingen die we kopen. Door inflatie kan je met hetzelfde bedrag minder kopen dan vroeger. We zeggen dan dat je koopkracht daalt.</p>
+<p>Een eenvoudig voorbeeld: een brood kost vandaag 3,00 euro. Is de inflatie dit jaar 4 procent, dan betaal je volgend jaar 3,12 euro voor hetzelfde brood. Je loon moet dus ook stijgen, anders gaat je koopkracht erop achteruit.</p>
+<p>2. Hoe meten we inflatie?</p>
+<p>In België meet Statbel, het Belgische statistiekbureau, elke maand de prijzen. Het werkt met een denkbeeldig winkelmandje: een lijst van goederen en diensten die een gemiddeld gezin koopt, zoals voeding, kleding, huur, energie, vervoer en vrije tijd. Hoe groter de plaats van een product in het budget van een gezin, hoe zwaarder het meetelt.</p>
+<p>De uitkomst is de consumptieprijsindex. Vergelijk je die met dezelfde maand een jaar eerder, dan krijg je de inflatie in procent.</p>
+<p>Voorbeeld: het winkelmandje van de familie Peeters (fictief)</p>
+<p>Product – Vorig jaar – Dit jaar – Stijging</p>
+<p>Brood – 3,00 euro – 3,12 euro – 4%</p>
+<p>Melk (1 liter) – 1,10 euro – 1,21 euro – 10%</p>
+<p>Bioscoopticket – 12,00 euro – 12,60 euro – 5%</p>
+<p>Busabonnement – 25,00 euro – 25,50 euro – 2%</p>
+<p>Elektriciteit (per maand) – 80,00 euro – 92,00 euro – 15%</p>
+<p>Het omgekeerde van inflatie heet deflatie: dan dalen de prijzen in het algemeen. Dat lijkt goed nieuws, maar het is slecht voor de economie. Mensen stellen hun aankopen uit, omdat ze hopen dat alles nog goedkoper wordt. Bedrijven verkopen dan minder.</p>
+<p>3. Waar komt inflatie vandaan?</p>
+<p>Prijzen stijgen niet zomaar. Dit zijn de belangrijkste oorzaken:</p>
+<p>Mensen willen meer kopen dan er te koop is. Is de vraag groter dan het aanbod, dan kunnen verkopers hun prijzen verhogen.</p>
+<p>Bedrijven moeten meer betalen voor energie, grondstoffen of lonen. Die hogere kosten rekenen ze door in hun prijzen.</p>
+<p>Er is veel geld in omloop. Heeft iedereen meer geld, maar zijn er niet meer producten, dan wordt geld minder waard.</p>
+<p>In 2022 stegen de prijzen van gas en elektriciteit enorm. De inflatie in België liep toen op tot meer dan 12 procent, de hoogste in bijna 50 jaar. Een beetje inflatie is wel normaal. De Europese Centrale Bank, die waakt over de euro, mikt op een inflatie van 2 procent.</p>
+<p>4. De index in België</p>
+<p>België is een van de weinige landen ter wereld waar lonen en uitkeringen automatisch meestijgen met de prijzen. Dat noemen we de automatische indexering, of kortweg de index. Ons land kent dit systeem al sinds de jaren twintig van de 20ste eeuw.</p>
+<p>4.1 De gezondheidsindex</p>
+<p>Voor de index gebruikt de overheid niet de gewone consumptieprijsindex, maar de gezondheidsindex. Daarin tellen tabak, alcoholische dranken, benzine en diesel niet mee. Als die producten duurder worden, stijgen de lonen dus niet mee.</p>
+<p>4.2 De spilindex</p>
+<p>Uitkeringen en pensioenen stijgen telkens met 2 procent wanneer de gezondheidsindex een vaste grens overschrijdt. Die grens heet de spilindex. Voor lonen hangt het af van de sector waarin je werkt: sommige werknemers krijgen hun indexering één keer per jaar, anderen telkens wanneer de spilindex overschreden wordt.</p>
+<p>Zo werkt de index voor uitkeringen, stap voor stap:</p>
+<p>De prijzen in het winkelmandje stijgen.</p>
+<p>Statbel meet die stijging elke maand.</p>
+<p>De gezondheidsindex overschrijdt de spilindex.</p>
+<p>De uitkeringen stijgen met 2 procent, bijvoorbeeld:</p>
+<p>Pensioenen</p>
+<p>Werkloosheidsuitkeringen</p>
+<p>5. Voor- en nadelen van de index</p>
+<p>Voor werknemers en mensen met een uitkering is de index een bescherming: hun inkomen volgt de prijzen, zodat hun koopkracht beter op peil blijft. Voor bedrijven is het moeilijker. Zij moeten hogere lonen betalen, ook als ze zelf niet meer verkopen. Daardoor kunnen Belgische producten duurder worden dan die uit landen zonder automatische indexering.</p>
+<p>Begrippenlijst</p>
+<p>Inflatie: de algemene stijging van de prijzen.</p>
+<p>Deflatie: de algemene daling van de prijzen.</p>
+<p>Koopkracht: wat je met je geld kan kopen.</p>
+<p>Consumptieprijsindex: een getal dat toont hoe duur het winkelmandje is.</p>
+<p>Gezondheidsindex: de consumptieprijsindex zonder tabak, alcohol, benzine en diesel.</p>
+<p>Spilindex: de grens waarbij uitkeringen en pensioenen met 2 procent stijgen.</p>
+<p>Statbel: het Belgische statistiekbureau.</p>`,
+     example: V("inflatie", 7), submit: "Dien je <b>pdf</b> én je <b>Pages-bestand</b> in via de <b>uploadzone in Smartschool</b>." }
   ] }
 
  ] }]
