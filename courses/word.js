@@ -120,7 +120,7 @@ ${IMG("dialoog-lettertype.png", "Dialoogvenster Lettertype met lettertype, teken
 };
 
 window.COURSES.push(
- {id:"word", vak:"ORAD", program:"Word op de Mac", title:"Word", sub:"Tekstverwerking met Word", color:"#2b579a", letter:"W",
+ {id:"word", vak:"ORAD", icon: "img/iconen/word.png", program:"Word op de Mac", title:"Word", sub:"Tekstverwerking met Word", color:"#2b579a", letter:"W",
   groups:[
    {name:"", chapters:[
     {id:"basistheorie", title:"1. Basistheorie", lpd:"LPD 15 (OL), LPD 5 (ICT)",

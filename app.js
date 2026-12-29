@@ -51,11 +51,11 @@ function home() {
   app.innerHTML = `<h1>Kies je cursus</h1>
   <p class="lead">Werk op je eigen tempo. Elk hoofdstuk heeft altijd dezelfde drie stappen: <b>Theorie</b>, <b>Quiz</b> en <b>Oefeningen</b>.</p>
   ${VAKKEN.map(v => `<section class="vak"><h2>${v.name}${v.sub ? ` <span>· ${v.sub}</span>` : ""}</h2>
-   <div class="grid">${COURSES.filter(c => c.vak === v.id).map(c => {
+   <div class="grid">${COURSES.filter(c => [].concat(c.vak).includes(v.id)).map(c => {
      const open = isOpen(c);
      return `<a class="card ${open ? "" : "off"}" href="#${c.id}">
-      <div class="course-icon" style="background:${c.color}">${c.letter}</div>
-      <b style="font-size:20px">${c.title}</b><br><span class="tag">${open ? c.sub : "binnenkort"}</span></a>`;
+      ${c.icon ? `<div class="course-icon img"><img src="${c.icon}" alt=""></div>` : `<div class="course-icon" style="background:${c.color}">${c.letter}</div>`}
+      <b style="font-size:20px">${c.title}</b></a>`;
    }).join("")}</div></section>`).join("")}`;
 }
 
@@ -233,6 +233,67 @@ function quiz(panel, ch, s, refresh) {
 }
 
 /* ---------- oefeningen ---------- */
+/* ---------- invulvragen in opdrachten ----------
+   Een opdrachtstap kan een tekst zijn, of { s: "tekst", v: [ { l: "label", a: ["antwoord", …] } | { l: "label", open: "modelantwoord" } ] } */
+const normTxt = t => String(t).toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g, "").replace(/[\s.,;:!?"'“”‘’]/g, "");
+const asNum = t => { const c = String(t).replace(/[\s€%]/g, "").replace(/\.(?=\d{3}(\D|$))/g, "").replace(",", "."); return /^-?\d+(\.\d+)?$/.test(c) ? Number(c) : NaN; };
+const asFormula = t => String(t).trim().toUpperCase().replace(/\s/g, "").replace(/[“”„]/g, '"');
+function answerOk(given, accepted) {
+  return accepted.some(a => {
+    if (String(a).trim().startsWith("=")) return asFormula(given) === asFormula(a);
+    const n1 = asNum(given), n2 = asNum(a);
+    if (!isNaN(n2)) return !isNaN(n1) && Math.abs(n1 - n2) < 1e-9;
+    return normTxt(given) === normTxt(a);
+  });
+}
+function taskItem(t, k, i, s) {
+  if (typeof t === "string") return `<li>${t}</li>`;
+  const fields = (t.v || []).map((f, j) => {
+    const key = `${k}-${i}-${j}`, st = (s.inv || {})[key] || {};
+    if (f.k) return `<div class="inv invkeuze" data-key="${key}" data-a="${esc(f.a)}" data-e="${esc(f.e || "")}"><label>${f.l}</label><span class="keuzes">${f.k.map(o => `<button type="button" class="btn ghost small keuze ${st.v === o ? (st.ok ? "good" : "wrong") : ""}" data-keuze="${esc(o)}">${esc(o)}</button>`).join("")}</span><span class="invfb">${st.v ? (st.ok ? "✓ Juist" + (f.e ? ". " + esc(f.e) : "") : "✗ Nog niet juist. Probeer opnieuw.") : ""}</span></div>`;
+    if (!f.a && !f.open) return `<div class="inv" data-key="${key}"><label>${f.l}</label><input type="text" value="${esc(st.v || "")}" autocomplete="off" spellcheck="false"><span class="invfb muted">(controle volgt)</span></div>`;
+    if (f.open) return `<div class="inv" data-key="${key}"><label>${f.l}</label><input type="text" value="${esc(st.v || "")}" autocomplete="off" spellcheck="false"><button type="button" class="btn ghost small" data-open>Toon antwoord</button><div class="invmodel" ${st.shown ? "" : "hidden"}><b>Modelantwoord:</b> ${f.open}</div></div>`;
+    const showTxt = f.show || f.a[0], shown = st.ok !== true && (st.tries || 0) >= 3;
+    return `<div class="inv" data-key="${key}" data-a='${esc(JSON.stringify(f.a))}' data-show="${esc(showTxt)}"><label>${f.l}</label><input type="text" value="${esc(st.v || "")}" autocomplete="off" spellcheck="false" class="${st.ok === true ? "good" : st.ok === false ? "wrong" : ""}"><button type="button" class="btn ghost small" data-check>Controleer</button><span class="invfb">${st.ok === true ? "✓ Juist" : st.ok === false ? "✗ Nog niet juist. Kijk nog eens." : ""}</span><div class="invmodel invshow" ${shown ? "" : "hidden"}><b>3 keer geprobeerd. Het juiste antwoord is:</b> <code>${esc(showTxt)}</code><br>Zoek nu waar het verschil zit met jouw antwoord.</div></div>`;
+  }).join("");
+  return `<li>${t.s}${fields}</li>`;
+}
+function bindInv(root, s) {
+  root.querySelectorAll(".inv").forEach(d => {
+    const inp = d.querySelector("input"), key = d.dataset.key;
+    const store = (o) => { s.inv = s.inv || {}; s.inv[key] = Object.assign(s.inv[key] || {}, o); save(); };
+    if (d.classList.contains("invkeuze")) {
+      const fb = d.querySelector(".invfb"), juist = d.dataset.a, uitleg = d.dataset.e;
+      d.querySelectorAll("[data-keuze]").forEach(b => b.onclick = () => {
+        const ok = b.dataset.keuze === juist;
+        d.querySelectorAll("[data-keuze]").forEach(x => x.classList.remove("good", "wrong"));
+        b.classList.add(ok ? "good" : "wrong");
+        fb.textContent = ok ? "✓ Juist" + (uitleg ? ". " + uitleg : "") : "✗ Nog niet juist. Probeer opnieuw.";
+        store({ v: b.dataset.keuze, ok });
+      });
+      return;
+    }
+    const chk = d.querySelector("[data-check]");
+    if (chk) {
+      const acc = JSON.parse(d.dataset.a), fb = d.querySelector(".invfb");
+      const box = d.querySelector(".invshow");
+      const run = () => { if (!inp.value.trim()) return; const ok = answerOk(inp.value, acc);
+        const prev = (s.inv && s.inv[key]) || {}, tries = ok ? (prev.tries || 0) : (prev.tries || 0) + 1;
+        inp.classList.toggle("good", ok); inp.classList.toggle("wrong", !ok);
+        fb.textContent = ok ? "✓ Juist" : tries >= 3 ? "✗ Nog niet juist." : `✗ Nog niet juist. Kijk nog eens. (poging ${tries} van 3)`;
+        if (box) box.hidden = ok || tries < 3;
+        store({ v: inp.value, ok, tries }); };
+      chk.onclick = run; inp.onkeydown = e => { if (e.key === "Enter") run(); };
+      inp.oninput = () => { inp.classList.remove("good", "wrong"); fb.textContent = ""; store({ v: inp.value, ok: null }); };
+    }
+    if (!chk && !d.querySelector("[data-open]")) inp.oninput = () => store({ v: inp.value });
+    const op = d.querySelector("[data-open]");
+    if (op) { const m = d.querySelector(".invmodel");
+      op.onclick = () => { m.hidden = false; store({ v: inp.value, shown: true }); };
+      inp.oninput = () => store({ v: inp.value }); }
+  });
+}
+
 const openEx = new Set();   // welke oefeningen openstaan (blijft zo bij het aanvinken)
 function exercises(panel, c, ch, s, refresh) {
   const prog = c.program || "het programma";
@@ -245,17 +306,17 @@ function exercises(panel, c, ch, s, refresh) {
   ${ch.keys && ch.keys.length ? `<div class="keychips"><b>Gebruik je sneltoetsen:</b> ${ch.keys.map(([k, d]) => `<span class="chip">${kbd(k)} ${esc(d)}</span>`).join("")}</div>` : ""}
   ${ch.exercises.length > 1 ? `<p class="exteller"><b>${nDone} van ${req.length}</b> oefeningen ${ch.exercises.every(x => x.klas) ? "gemaakt" : "ingediend"}. Klik op een oefening om ze te openen.</p>` : ""}
   ${ch.exercises.map((x, k) => `<details class="ex" data-exk="${k}" ${openEx.has(key(k)) ? "open" : ""}><summary><span class="exstat ${s.ex[k] ? "done" : ""}" aria-label="${s.ex[k] ? "klaar" : "nog niet klaar"}">${s.ex[k] ? "✓" : ""}</span><h3>${x.title}${x.bonus ? `<span class="badge">Bonus</span>` : ""}</h3><span class="exchev" aria-hidden="true"></span></summary>
-   <div class="exblock"><span class="num">1</span><div><h4>Opdracht</h4><ol class="howto">${x.task.map(t => `<li>${t}</li>`).join("")}</ol></div></div>
+   <div class="exblock"><span class="num">1</span><div><h4>Opdracht</h4><ol class="howto">${x.task.map((t, i) => taskItem(t, k, i, s)).join("")}</ol></div></div>
    <div class="exblock ${x.start || x.copyText || x.copyCode ? "" : "empty"}"><span class="num">2</span><div><h4>Bestand om op verder te werken</h4>${
      x.start ? `<a class="btn ghost dl" href="${x.start}" ${DOWNLOADS ? "download" : ""} data-dl>Download ${esc(x.start.split("/").pop())}</a><p class="dlnote">Downloaden werkt nog niet in deze voorbeeldversie. Op de echte site wel.</p>`
      : x.copyCode ? `<p>${x.copyNote || "Kopieer deze code naar een nieuw bestand in " + prog + ":"}</p><div class="codeblock"><pre><code>${esc(x.copyCode)}</code></pre><button class="copycode" type="button">Kopieer de code</button></div>`
-     : x.copyText ? `<p>Je begint met een nieuw, leeg document. Kopieer deze tekst:</p><div class="copybox" data-copy="${k}">${x.copyText}</div><button class="btn ghost" data-copybtn="${k}">Kopieer de tekst</button><span class="note" data-copymsg="${k}"></span>`
+     : x.copyText ? `<p>${x.copyNote || "Je begint met een nieuw, leeg document. Kopieer deze tekst:"}</p><div class="copybox" data-copy="${k}">${x.copyText}</div><button class="btn ghost" data-copybtn="${k}">${x.copyBtn || "Kopieer de tekst"}</button><span class="note" data-copymsg="${k}"></span>`
      : (x.startNote || c.startNote || "Geen bestand: je begint met een nieuw, leeg document.")}</div></div>
-   <div class="exblock ${x.example ? "" : "empty"}"><span class="num">3</span><div><h4>Zo moet het eruitzien</h4>${
+   <div class="exblock ${x.example || x.noExample || c.noExample ? "" : "empty"}"><span class="num">3</span><div><h4>Zo moet het eruitzien</h4>${
      x.example && x.example.out != null ? `${x.example.test ? `<div class="testrun"><b>Test jezelf.</b> ${x.example.test}</div>` : `<p>Voer je programma uit. Je uitvoer moet er zo uitzien:</p>`}<div class="uitvoer"><span>Uitvoer</span><pre>${esc(x.example.out).replace(/\[\[(.*?)\]\]/g, '<b class="typed">$1</b>')}</pre></div>${x.example.test ? `<p class="note">De <b class="typedlegend">vetgedrukte</b> waarden typ je zelf in.</p>` : ""}${x.example.note ? `<p class="note">${x.example.note}</p>` : ""}`
      : x.example ? `<div class="thumbwrap"><img class="thumb" src="${x.example.img}" alt="Een pagina uit het voorbeeld van ${esc(x.title)}" loading="lazy">
        ${x.example.pdf ? `<div><a class="btn ghost" href="${x.example.pdf}" target="_blank" rel="noopener">Open het volledige voorbeeld (pdf)</a>${x.example.pages > 1 ? `<p class="note">Het voorbeeld heeft ${x.example.pages} pagina's.</p>` : ""}</div>` : ""}</div>`
-     : "Bij deze oefening is er geen voorbeeld."}</div></div>
+     : (x.noExample || c.noExample || "Bij deze oefening is er geen voorbeeld.")}</div></div>
    <div class="exblock"><span class="num">4</span><div><h4>Indienen</h4>${x.submit || c.submit || "Dien je bestand in via de <b>uploadzone in Smartschool</b>."}</div></div>
    <label class="donebox"><input type="checkbox" data-ex="${k}" ${s.ex[k] ? "checked" : ""}> ${x.klas ? "Ik heb deze opdracht gemaakt" : "Ik heb deze oefening ingediend"}</label></details>`).join("")}`;
   panel.querySelectorAll("details.ex").forEach(d => d.ontoggle = () => { const k = key(d.dataset.exk); d.open ? openEx.add(k) : openEx.delete(k); });
@@ -271,7 +332,7 @@ function exercises(panel, c, ch, s, refresh) {
       msg.textContent = " De tekst is geselecteerd. Druk nu op ⌘ + C.";
     }
   });
-  bindCode(panel);
+  bindCode(panel); bindInv(panel, s);
   if (!DOWNLOADS) panel.querySelectorAll("[data-dl]").forEach(a => a.onclick = e => { e.preventDefault(); a.nextElementSibling.classList.add("show"); });
 }
 

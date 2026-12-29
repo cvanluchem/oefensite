@@ -13,7 +13,7 @@ const CO = c => `<code>${ESC(c)}</code>`;
 const KLAS = "Deze opdracht doe je <b>in de klas</b>. Je dient niets in.";
 
 window.COURSES.push({
- id: "python", vak: "ICT", program: "VS Code", title: "Python", sub: "Programmeren in Python", color: "#2f7d5b", letter: "Py",
+ id: "python", vak: "4ICT", icon: "img/iconen/python.png", program: "VS Code", title: "Python", sub: "Programmeren in Python", color: "#2f7d5b", letter: "Py",
  taskLegend: `In de opdrachten: ${VAR("naam")} = naam van een variabele, ${VAL("waarde")} = de waarde die je erin bewaart.`,
  startNote: "Geen startbestand: je maakt een nieuw <b>.py-bestand</b> in je map <b>ICT_PYTHON</b>.",
  submit: "Dien je <b>.py-bestand</b> in via de <b>uploadzone in Smartschool</b>.",

@@ -7,7 +7,7 @@ const SHOT = (n, d) => `<div class="ph"><span class="phn">${n}</span><span>Scher
 const UPLOAD = "Dien je bestand in via de <b>uploadzone in Smartschool</b>.";
 
 window.COURSES.push({
- id: "pages", vak: "ICT", program: "Pages", title: "Pages", sub: "Tekstbewerking met Pages", color: "#e8772e", letter: "Pa",
+ id: "pages", vak: "3ICT", icon: "img/iconen/pages.png", program: "Pages", title: "Pages", sub: "Tekstbewerking met Pages", color: "#e8772e", letter: "Pa",
  groups: [{ name: "", chapters: [
 
 /* ================= HOOFDSTUK 1 ================= */

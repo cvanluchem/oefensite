@@ -28,6 +28,7 @@ h3{font-size:19px;margin:22px 0 6px}
 .lead{color:var(--muted);margin:0 0 26px;max-width:60ch}
 .hl{background:linear-gradient(transparent 55%,var(--mark) 55%);color:inherit}
 .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));gap:16px}
+section.vak .grid{grid-template-columns:repeat(auto-fill,minmax(min(100%,280px),1fr))}
 .card{background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:20px;display:block;color:inherit;text-decoration:none}
 a.card:hover,a.card:focus-visible{border-color:var(--blue);box-shadow:0 6px 18px rgba(20,40,90,.12)}
 .card.off{opacity:.55;pointer-events:none}
@@ -200,3 +201,39 @@ details.ex>summary:focus-visible{outline:3px solid var(--blue);outline-offset:-3
 .exchev{flex:none;width:12px;height:12px;border-right:3px solid #7b736c;border-bottom:3px solid #7b736c;transform:rotate(45deg);margin:-6px 4px 0 0;transition:transform .2s}
 details.ex[open]>summary .exchev{transform:rotate(-135deg);margin-top:6px}
 details.ex[open]>summary{border-bottom:1px solid var(--line)}
+
+/* Tekst om over te typen (geen kopieerknop) */
+.overtyp{margin:.6rem 0 0;padding:.8rem 1rem;background:#fff;border:1px dashed #b9b2ab;border-radius:8px;font-family:Menlo,Consolas,monospace;font-size:.95em;user-select:none;-webkit-user-select:none}
+.overtyp p{margin:.2rem 0}
+
+/* Invulvakjes in opdrachten */
+.inv{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:.5rem 0 .2rem}
+.inv label{font-weight:600;font-size:.95em;min-width:9em}
+.inv input{flex:1;min-width:12em;max-width:26em;padding:7px 10px;border:2px solid var(--line);border-radius:8px;font:inherit;font-family:Menlo,Consolas,monospace;font-size:.92em;background:#fff}
+.inv input:focus{outline:none;border-color:var(--brand)}
+.inv input.good{border-color:var(--ok);background:#eef8f1}
+.inv input.wrong{border-color:#c0392b;background:#fdf0ee}
+.btn.small{padding:6px 12px;font-size:.9em}
+.invfb{font-weight:600;font-size:.92em}
+.inv input.good~.invfb{color:var(--ok)} .inv input.wrong~.invfb{color:#c0392b}
+.invmodel{flex-basis:100%;background:var(--bg);border-left:4px solid var(--brand);padding:.5rem .8rem;border-radius:6px}
+
+/* Tabellen om naar Excel te kopiëren */
+table.xltab{border-collapse:collapse;font-family:Helvetica Neue,Arial,sans-serif;font-size:.92em;margin:.2rem 0}
+table.xltab th,table.xltab td{border:1px solid #cfc9c2;padding:3px 10px;text-align:left}
+table.xltab th{background:#eef5f0;font-weight:700}
+.overtyp table.xltab{font-family:Menlo,Consolas,monospace}
+
+.course-icon.img{background:none}
+.course-icon.img img{width:100%;height:100%;border-radius:22.5%;box-shadow:0 0 0 1px rgba(0,0,0,.08),0 2px 6px rgba(0,0,0,.12)}
+.kleuren{display:flex;flex-wrap:wrap;gap:10px;margin:10px 0}
+.kleurstaal{display:inline-block;min-width:130px;padding:12px 14px;border-radius:10px;font-size:14px;line-height:1.4}
+.howto table.xltab{margin-top:8px}
+ul.checklist{list-style:none;padding-left:0}
+div.info{background:#f7eef1;border-left:4px solid var(--blue);border-radius:10px;padding:12px 16px;margin:14px 0;font-size:16px}
+.stukken{display:flex;gap:10px;margin-top:8px}
+.invkeuze .keuzes{display:inline-flex;gap:8px;margin-right:10px}
+.btn.keuze{min-width:64px}
+.btn.keuze.good{border-color:var(--ok);background:#eef8f1;color:var(--ok)}
+.btn.keuze.wrong{border-color:#c0392b;background:#fdecea;color:#c0392b}
+.invkeuze:has(.keuze.good) .invfb{color:var(--ok)} .invkeuze:has(.keuze.wrong) .invfb{color:#c0392b}
