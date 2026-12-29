@@ -50,8 +50,9 @@ function home() {
   crumbs.innerHTML = `<a href="#start">Alle cursussen</a>`;
   app.innerHTML = `<h1>Kies je cursus</h1>
   <p class="lead">Werk op je eigen tempo. Elk hoofdstuk heeft altijd dezelfde drie stappen: <b>Theorie</b>, <b>Quiz</b> en <b>Oefeningen</b>.</p>
-  ${VAKKEN.map(v => `<section class="vak"><h2>${v.name}${v.sub ? ` <span>· ${v.sub}</span>` : ""}</h2>
-   <div class="grid">${COURSES.filter(c => [].concat(c.vak).includes(v.id)).map(c => {
+  ${(() => { const ids = VAKKEN.map(v => v.id), rest = COURSES.filter(c => ![].concat(c.vak).some(x => ids.includes(x)));
+    return rest.length ? VAKKEN.concat([{ id: "__rest", name: "Andere cursussen" }]) : VAKKEN; })().map(v => `<section class="vak"><h2>${v.name}${v.sub ? ` <span>· ${v.sub}</span>` : ""}</h2>
+   <div class="grid">${COURSES.filter(c => v.id === "__rest" ? ![].concat(c.vak).some(x => VAKKEN.some(w => w.id === x)) : [].concat(c.vak).includes(v.id)).map(c => {
      const open = isOpen(c);
      return `<a class="card ${open ? "" : "off"}" href="#${c.id}">
       ${c.icon ? `<div class="course-icon img"><img src="${c.icon}" alt=""></div>` : `<div class="course-icon" style="background:${c.color}">${c.letter}</div>`}
